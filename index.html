@@ -1,132 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-design="ux-compact-v2">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Matchday — predictions, locked before kickoff">
 <meta property="og:description" content="Soccer predictions locked before kickoff and graded after. Probabilities, not promises. Data by Golviva.">
 <meta name="description" content="Matchday — soccer predictions, locked before kickoff and graded after. Arsenal 76.8% title chance; Crystal Palace vs Arsenal Dec 27. Data by Golviva.">
 <title>Matchday — predictions, locked before kickoff</title>
 <style>
-:root{--bg:#f6f3ea;--card:#fffdf7;--ink:#14201a;--mut:#68766d;--line:#e3ddcc;--green:#147a3d;--clay:#c2532f;--grey:#9aa79d;--dark:#0d2417;--dark2:#17452a;--gold:#e8b93e;--shadow:0 8px 28px rgba(20,40,28,.10)}
-@media(prefers-color-scheme:dark){:root{--bg:#0c130f;--card:#16211a;--ink:#eef3ec;--mut:#9fb0a2;--line:#2a3a2f;--shadow:0 8px 28px rgba(0,0,0,.4)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:560px;margin:0 auto;padding:14px 14px 90px}
-header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 2px 10px}
-.wordmark{font-weight:900;letter-spacing:.14em;font-size:22px}
-.wordmark .bar{display:inline-flex;width:34px;height:7px;border-radius:4px;overflow:hidden;vertical-align:middle;margin-left:8px}
+:root{--bg:#f4f1e8;--card:#fffdf7;--ink:#14201a;--mut:#68766d;--line:#e0dac9;--green:#147a3d;--clay:#c2532f;--grey:#9aa79d;--dark:#0d2417;--dark2:#17452a;--gold:#e8b93e;--bar:rgba(244,241,232,.92)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a120d;--card:#141f17;--ink:#eef3ec;--mut:#9fb0a2;--line:#27382c;--bar:rgba(10,18,13,.92)}}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px calc(84px + env(safe-area-inset-bottom))}
+.appbar{position:sticky;top:0;z-index:30;height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bar);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin:0 -12px;padding:0 14px}
+.wordmark{font-weight:900;letter-spacing:.13em;font-size:17px}
+.wordmark .bar{display:inline-flex;width:26px;height:5px;border-radius:3px;overflow:hidden;vertical-align:middle;margin-left:7px}
 .wordmark .bar i{flex:1}.wordmark .bar i:nth-child(1){background:var(--green);flex:1.6}.wordmark .bar i:nth-child(2){background:var(--grey)}.wordmark .bar i:nth-child(3){background:var(--clay);flex:1.2}
-.updated{font-size:11px;color:var(--mut);text-align:right;line-height:1.35}
-.hero{cursor:pointer;background:linear-gradient(150deg,var(--dark2),var(--dark) 65%);color:#f2f7f0;border-radius:20px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.035) 46px 92px)}
+.status{font-size:10.5px;color:var(--mut);text-align:right;line-height:1.3;font-weight:700}
+.status a{color:inherit}
+.hero{cursor:pointer;margin-top:10px;color:#f2f7f0;border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;background:linear-gradient(105deg,var(--hc,#17452a) 0%,var(--dark) 52%,var(--ac2,#3a1d12) 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.04) 38px 76px),linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.38))}
 .hero>*{position:relative}
-.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--gold);text-transform:uppercase}
-.hero h1{font-size:30px;line-height:1.12;margin:8px 0 4px;font-weight:900}
-.hero .meta{color:#c8d8ca;font-size:13px}
-.count{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums;font-size:14px}
-.hero .formstrip{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:#dbe7dc}
-.hero .formstrip b{color:#fff}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
-.tile .big{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
-.tile .lab{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
-.tile.alarm .big{color:var(--clay)} .tile.title .big{color:var(--green)}
-nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:10px 0}
-nav.tabs button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 4px;font-weight:800;font-size:13px;cursor:pointer}
-nav.tabs button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
-.chips button.on{background:var(--green);color:#fff;border-color:var(--green)}
-h2.group{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px}
-.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ac,#999);border-radius:16px;padding:13px 14px;margin:0 0 10px;box-shadow:var(--shadow);cursor:pointer}
-.card:active{transform:scale(.995)}
-.teams{display:flex;align-items:center;gap:10px}
-.team{flex:1;min-width:0}
-.team.r{text-align:right}
-.badge{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:#fff;font-weight:900;font-size:11px;letter-spacing:.04em}
-.tname{font-weight:850;font-size:16px;margin-top:5px;overflow-wrap:anywhere}
-.vs{color:var(--mut);font-weight:800;font-size:12px;text-align:center}
-.kick{font-size:11px;color:var(--mut);text-align:center;margin-top:2px;font-variant-numeric:tabular-nums}
-.strip{display:flex;justify-content:space-between;gap:8px}.strip>span{white-space:nowrap;flex:none}.strip>.venue{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis}font-size:11px;color:var(--mut);margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
-.lock{display:inline-block;margin-top:9px;background:rgba(232,185,62,.18);border:1px solid rgba(232,185,62,.55);color:inherit;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
-.probbar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin-top:11px}
-.probbar i{display:block;transition:width .8s ease}
-.plabels{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-top:5px;font-variant-numeric:tabular-nums}
-.scorebug{display:inline-block;margin-top:8px;background:var(--dark);color:#fff;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:800}
-.pick{position:relative;overflow:hidden}
-.pick .pct{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
-.pick .pred{font-size:19px;font-weight:900;margin:6px 0 2px}
-.stamp{position:absolute;top:16px;right:-30px;transform:rotate(24deg);padding:5px 36px;font-weight:900;letter-spacing:.12em;font-size:12px;color:#fff}
-.stamp.right{background:var(--green)} .stamp.wrong{background:var(--clay)}
-.row{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:7px}
-.row.top4{border-left:5px solid var(--green)} .row.rel{border-left:5px solid var(--clay)}
-.row .rk{font-weight:900;color:var(--mut);text-align:center}
-.row .tm{font-weight:850}.row .sub{font-size:11px;color:var(--mut);margin-top:2px}
-.mini{height:7px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:6px}.mini i{display:block;height:100%;background:var(--green)}
-.mini.danger i{background:var(--clay)}
-.stats{text-align:right;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.5}
+.eyebrow{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--gold);text-transform:uppercase;display:flex;justify-content:space-between}
+.duel{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.duel .code{font-size:30px;font-weight:900;letter-spacing:.02em;line-height:1}
+.duel .orb{width:44px;height:44px;border:2px dashed rgba(255,255,255,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--gold);flex:none}
+.hero h1{font-size:19px;line-height:1.1;margin:7px 0 2px;font-weight:850;letter-spacing:-.01em}
+.hero .meta{color:#d3e2d4;font-size:12px}
+.count{display:inline-block;margin-top:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:999px;font-weight:800;font-size:12.5px;min-width:21ch;text-align:center}
+.formline{margin-top:8px;font-size:11px;color:#dbe7dc;display:flex;justify-content:space-between;gap:8px}
+.dots{display:inline-flex;gap:3px;vertical-align:-2px;margin-left:5px}.dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dots .W{background:#35c463}.dots .D{background:#9aa79d}.dots .L{background:#e0653f}
+.strip{width:100%;margin-top:8px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.strip b{font-size:15px}.strip .t b{color:var(--green)}.strip .a b{color:var(--clay)}.strip .chev{color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:750;cursor:pointer;min-height:32px}
+.chips button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+h2.group{position:sticky;top:48px;z-index:10;background:var(--bar);backdrop-filter:blur(12px);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:12px -12px 6px;padding:8px 14px 6px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:50px 1fr 96px;gap:9px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:6px;cursor:pointer;min-height:68px;transition:transform 120ms ease}
+.row:active{transform:scale(.985)}
+.time{font-size:12px;font-weight:850;text-align:center;line-height:1.25}.time small{display:block;font-size:9.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.teamline{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:750;line-height:1.25;min-width:0}
+.teamline+.teamline{margin-top:4px}.teamline .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.teamline .rk{margin-left:auto;font-size:10.5px;color:var(--mut);font-weight:700;flex:none}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:900;font-size:8.5px;letter-spacing:.03em;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.rail{text-align:right}
+.ghost{height:9px;border:1.5px dashed var(--grey);border-radius:6px;opacity:.75;background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(154,167,157,.22) 5px 10px)}
+.lockchip{display:block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.duelbar{display:flex;height:9px;border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.duelbar i{display:block}
+.lead{font-size:15px;font-weight:900;margin-top:4px;line-height:1}.lead small{font-size:10px;color:var(--mut);font-weight:750}
+.hda{font-size:9.5px;color:var(--mut);font-weight:700;margin-top:2px;white-space:nowrap}
+.collapsed{width:100%;text-align:left;font:inherit;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.collapsed b{font-size:14px}.collapsed span{font-size:11.5px;color:var(--mut);font-weight:700}
+.note{font-size:12px;color:var(--mut);line-height:1.5;margin:10px 2px}
+.banner{margin-top:10px;background:rgba(232,185,62,.16);border:1px solid rgba(232,185,62,.55);border-radius:12px;padding:9px 12px;font-size:12px;font-weight:750}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;position:relative}
+.picktop{display:flex;gap:12px;align-items:center}.pick .pct{font-size:30px;font-weight:900;line-height:1;flex:none}
+.pick .pred{font-size:16px;font-weight:850;line-height:1.2}.pick .sub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.stamp{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:999px;font-weight:900;letter-spacing:.06em;font-size:10px;color:#fff}
+.stamp.right{background:var(--green)}.stamp.wrong{background:var(--clay)}
+.calib{display:flex;gap:6px;margin:10px 0}.calib div{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 2px;font-size:11px;font-weight:800}
+.calib b{display:block;font-size:16px}.calib .ok{color:var(--green)}.calib .no{color:var(--clay)}
+.srow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:5px;min-height:56px}
+.srow.top4{border-left:4px solid var(--green)}.srow.rel{border-left:4px solid var(--clay)}
+.srow .rk{font-weight:900;color:var(--mut);text-align:center}.srow .tm{font-weight:800;font-size:14px}
+.srow .sub{font-size:10.5px;color:var(--mut)}
+.mini{height:5px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}.mini i{display:block;height:100%;background:var(--green)}.mini.danger i{background:var(--clay)}
+.stats{text-align:right;font-size:11.5px;line-height:1.45}.stats b{font-size:15px}
 .up{color:var(--green);font-weight:900}.down{color:var(--clay);font-weight:900}
-.note{font-size:12px;color:var(--mut);line-height:1.55;margin:14px 2px}
-.receipt{background:var(--card);border:1px dashed var(--mut);border-radius:14px;padding:14px;margin-bottom:10px}
-.receipt .lockline{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
-.sheetback{position:fixed;inset:0;background:rgba(5,15,9,.55);display:none;z-index:20}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:20px 18px 30px;z-index:21;display:none;max-width:560px;margin:0 auto}
-.sheet.open,.sheetback.open{display:block}
-.sheet h2{margin:4px 0;font-size:24px}
-.close{float:right;border:0;background:var(--line);width:34px;height:34px;border-radius:50%;font-size:17px;cursor:pointer;color:var(--ink)}
-.sharebtn{display:block;width:100%;margin-top:16px;background:var(--green);color:#fff;border:0;border-radius:13px;padding:14px;font-weight:900;font-size:15px;cursor:pointer}
-footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-top:26px}
+.receipt{background:var(--card);border:1px dashed var(--mut);border-radius:12px;padding:10px 12px;margin-bottom:7px}
+.receipt .lockline{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.receipt .ttl{font-weight:850;font-size:14.5px;margin:4px 0 2px}
+.freeze{display:flex;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:12.5px}
+.freeze span{color:var(--mut);font-weight:700;white-space:nowrap}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bar);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:60px}
+nav.bottom button{border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+nav.bottom button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.bottom button.on{color:var(--ink)}
+nav.bottom button.on:before{content:"";position:absolute;top:0;width:34px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--green) 55%,var(--grey) 55% 75%,var(--clay) 75%)}
+.sheetback{position:fixed;inset:0;background:rgba(5,15,9,.55);opacity:0;pointer-events:none;transition:opacity 200ms ease;z-index:50}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border-radius:18px 18px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));z-index:51;max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform 240ms cubic-bezier(.32,.72,0,1)}
+.sheet.open{transform:none}.sheetback.open{opacity:1;pointer-events:auto}
+.handle{width:36px;height:4px;border-radius:3px;background:var(--line);margin:2px auto 10px}
+.sheet h2{margin:4px 0;font-size:20px;line-height:1.15}
+.close{float:right;border:0;background:var(--line);width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--ink)}
+.sharebtn{display:block;width:100%;margin-top:14px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px}
+.prevnext{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.prevnext button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:12.5px;cursor:pointer;min-height:44px}
+.cmp{margin:12px 0}.cmp .lab{display:flex;justify-content:space-between;font-size:11.5px;font-weight:750;color:var(--mut)}
+.cmp .track{display:flex;height:8px;border-radius:5px;overflow:hidden;margin:4px 0 10px;background:var(--line)}
+.iconarray{display:flex;gap:5px;margin:10px 0}.iconarray i{width:16px;height:16px;border-radius:50%;background:var(--line)}.iconarray i.on{background:var(--green)}
+.skel{border:1.5px dashed var(--grey);border-radius:12px;padding:12px;font-size:12px;color:var(--mut);margin-top:10px;line-height:1.7}
+footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-top:22px}
 .hidden{display:none}
-@media(max-width:380px){.hero h1{font-size:26px}.tile .big{font-size:29px}.tname{font-size:15px}}
+.tabpage{animation:fade 160ms ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.wrap{max-width:620px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<header class="appbar">
   <div class="wordmark">MATCHDAY<span class="bar"><i></i><i></i><i></i></span></div>
-  <div class="updated" id="updatedLine">Data as of Dec 23, 2026<br>predictions unlock Dec 24, 5:30 PM MST</div>
+  <div class="status" id="statusLine">Data by <a href="https://golviva.com">Golviva</a> · Dec 23<br>unlocks Dec 24, 5:30 PM MST</div>
 </header>
-
-<section class="hero" id="hero"></section>
-
-<section class="tiles">
-  <div class="tile title"><div class="big" id="tileTitle">76.8%</div><div class="lab"><b>Arsenal</b> to win the Premier League — the model's title favorite.</div></div>
-  <div class="tile alarm"><div class="big" id="tileRel">89.9%</div><div class="lab"><b>Ipswich</b> to be relegated. The danger end of the same model.</div></div>
-</section>
-
-<nav class="tabs" id="tabs">
-  <button data-tab="matches" class="on">Matches</button>
-  <button data-tab="picks">Top picks</button>
-  <button data-tab="season">Season</button>
-  <button data-tab="record">Record</button>
-</nav>
-
 <main>
-  <section id="tab-matches">
-    <div class="chips" id="sorts">
-      <button data-sort="kickoff" class="on">Kickoff</button>
-      <button data-sort="closest">Closest calls</button>
-      <button data-sort="lopsided">Most lopsided</button>
-      <button data-sort="goals">Goals expected</button>
-    </div>
-    <div id="matchList"></div>
-    <p class="note">Green = home win · grey = draw · clay = away win. Probabilities, not promises. Every prediction is saved before kickoff and graded after — no editing after the fact.</p>
-  </section>
-  <section id="tab-picks" class="hidden"><div id="pickList"></div></section>
-  <section id="tab-season" class="hidden"><div id="seasonList"></div></section>
-  <section id="tab-record" class="hidden"><div id="recordList"></div></section>
+<section id="tab-matches" class="tabpage">
+  <section class="hero" id="hero"></section>
+  <button class="strip" id="statStrip"><span class="t">ARS title <b>76.8%</b></span><span class="a">IPS down <b>89.9%</b></span><span class="chev">Season ›</span></button>
+  <div id="expiredBanner"></div>
+  <div class="chips" id="chips">
+    <button data-filter="all" class="on">All</button>
+    <button data-filter="Premier League">Premier League</button>
+    <button data-filter="UEFA Champions League">Champions League</button>
+    <button data-sort="closest">Closest calls</button>
+    <button data-sort="lopsided">Most lopsided</button>
+    <button data-sort="goals">Goals expected</button>
+  </div>
+  <div id="matchList"></div>
+  <p class="note">Probability bar: home club color · grey draw · away club color. Probabilities, not promises. Every prediction is saved before kickoff and graded after — no editing after the fact. Times MST.</p>
+</section>
+<section id="tab-picks" class="tabpage hidden"><div id="pickList"></div></section>
+<section id="tab-season" class="tabpage hidden"><div id="seasonList"></div></section>
+<section id="tab-record" class="tabpage hidden"><div id="recordList"></div></section>
 </main>
-
-<footer>
-  Predictions and data by <a href="https://golviva.com">Golviva</a>. Probabilities, not certainties.<br>
-  No betting odds, no betting advice. Snapshot demo — data as of Dec 23, 2026.
-</footer>
+<footer>Predictions and data by <a href="https://golviva.com">Golviva</a>. Probabilities, not certainties.<br>No betting odds, no betting advice. Snapshot demo — data as of Dec 23, 2026.</footer>
 </div>
-
+<nav class="bottom" id="tabs"><div class="in">
+<button data-tab="matches" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M21 9l-6 .2M18 20l-3.1-7.2M6 20l3.1-7.2M3 9l6 .2"/></svg>Matches</button>
+<button data-tab="picks"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".5"/></svg>Top picks</button>
+<button data-tab="season"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Season</button>
+<button data-tab="record"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Record</button>
+</div></nav>
 <div class="sheetback" id="sheetBack"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
-
 <script>
 const DATA = {
 lastRefreshAt:"2026-12-24T06:48:51.171Z", picksDay:"2026-12-21",
@@ -206,6 +218,7 @@ standings:[
 ].map(a=>({rank:a[0],team:a[1],played:a[2],won:a[3],drawn:a[4],lost:a[5],goalDiff:a[6],points:a[7],form:a[8]}))
 };
 
+
 const CLUB={
 "Arsenal":["ARS","#c8102e"],"Aston Villa":["AVL","#670e36"],"Bournemouth":["BOU","#b50e12"],"Brentford":["BRE","#e30613"],
 "Brighton":["BHA","#0057b8"],"Chelsea":["CHE","#034694"],"Coventry":["COV","#2a7fff"],"Crystal Palace":["CRY","#1b458f"],
@@ -216,163 +229,174 @@ const CLUB={
 "Inter":["INT","#0068a8"],"Napoli":["NAP","#12a0d7"],"Borussia Dortmund":["BVB","#c9a227"],"Atletico Madrid":["ATL","#cb3524"],
 "Galatasaray":["GAL","#a90432"],"Fenerbahçe":["FEN","#b8860b"],"Benfica":["BEN","#e30613"],"FC Porto":["POR","#003da5"]
 };
+
 const code=t=>(CLUB[t]||[t.replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase(),"#4a6b57"])[0];
 const color=t=>(CLUB[t]||[null,"#4a6b57"])[1];
+const SHORT={"Manchester United":"Man Utd","Manchester City":"Man City","Nottingham Forest":"Nottm Forest","Crystal Palace":"Palace","Brighton":"Brighton","Tottenham":"Spurs","Paris Saint Germain":"PSG","Borussia Dortmund":"Dortmund","Atletico Madrid":"Atlético","Bayern München":"Bayern","Slovan Bratislava":"Slovan","Club Brugge KV":"Club Brugge","AEK Athens FC":"AEK Athens","RB Leipzig":"Leipzig","Shakhtar Donetsk":"Shakhtar","PSV Eindhoven":"PSV"};
+const short=t=>SHORT[t]||t;
 const pct=(p,d=0)=>p==null?"—":(p*100).toFixed(d)+"%";
 const stand={}; DATA.standings.forEach(s=>stand[s.team]=s);
-const fmtKick=iso=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(iso))+" MST";
-const fmtDay=iso=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",weekday:"long",month:"long",day:"numeric"}).format(new Date(iso));
+const dtf=o=>new Intl.DateTimeFormat("en-US",Object.assign({timeZone:"America/Denver"},o));
+const fmtKick=iso=>dtf({weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(new Date(iso))+" MST";
+const fmtDay=iso=>dtf({weekday:"short",month:"short",day:"numeric"}).format(new Date(iso));
+const fmtTime=iso=>dtf({hour:"numeric",minute:"2-digit"}).format(new Date(iso)).replace(" ","");
+const fmtShort=iso=>dtf({weekday:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso)).replace(":00","");
 const unlock=m=>new Date(new Date(m.kickoff).getTime()-36*3600*1000);
-function until(d){let s=Math.max(0,Math.floor((d-Date.now())/1000));const dd=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;
- return (dd?dd+"d ":"")+h+"h "+String(mi).padStart(2,"0")+"m "+String(se).padStart(2,"0")+"s";}
+function until(d){let s=Math.max(0,Math.floor((d-Date.now())/1000));const dd=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;return (dd?dd+"d ":"")+h+"h "+String(mi).padStart(2,"0")+"m "+String(se).padStart(2,"0")+"s";}
 const windowOpen=m=>m.homeProb==null&&Date.now()>=unlock(m).getTime();
 const EXPIRED="Prediction window open — this snapshot was taken before unlock";
-function strip(t){const s=stand[t];return s?("#"+s.rank+" · "+s.points+" pts · "+s.form):"Champions League";}
-function probHTML(m){
- if(windowOpen(m))return '<span class="lock">'+EXPIRED+'</span>';
- if(m.homeProb==null)return '<span class="lock">Prediction opens '+fmtKick(unlock(m).toISOString())+' · in <span data-unlock="'+unlock(m).toISOString()+'">'+until(unlock(m))+'</span></span>';
+const dots=t=>{const s=stand[t];return s?'<span class="dots">'+s.form.split("").map(c=>'<i class="'+c+'"></i>').join("")+"</span>":"";};
+function rail(m){
+ if(m.homeProb==null){
+   if(windowOpen(m))return '<div class="ghost"></div><span class="lockchip">window open</span>';
+   return '<div class="ghost" role="img" aria-label="Prediction locked"></div><span class="lockchip">🔒 opens '+fmtShort(unlock(m).toISOString())+'</span>';
+ }
  const h=Math.round(m.homeProb*100),a=Math.round(m.awayProb*100),d=100-h-a;
- return '<div class="probbar" role="img" aria-label="Home '+h+' percent, draw '+d+' percent, away '+a+' percent">'
- +'<i style="width:'+h+'%;background:var(--green)"></i><i style="width:'+d+'%;background:var(--grey)"></i><i style="width:'+a+'%;background:var(--clay)"></i></div>'
- +'<div class="plabels"><span>'+code(m.home)+' '+h+'%</span><span>Draw '+d+'%</span><span>'+a+'% '+code(m.away)+'</span></div>'
- +(m.likeliestScore?'<span class="scorebug">Likeliest '+m.likeliestScore+(m.likeliestScoreProb!=null?" · "+pct(m.likeliestScoreProb):"")+'</span>':"");
+ const fav=h>=a?code(m.home):code(m.away),fp=Math.max(h,a);
+ return '<div class="duelbar" role="img" aria-label="Home '+h+' percent, draw '+d+' percent, away '+a+' percent"><i style="width:'+h+'%;background:'+color(m.home)+'"></i><i style="width:'+d+'%;background:var(--grey)"></i><i style="width:'+a+'%;background:'+color(m.away)+'"></i></div>'
+ +'<div class="lead">'+fav+' '+fp+'% <small>'+tier(fp/100)+'</small></div><div class="hda">'+h+' · '+d+' · '+a+(m.likeliestScore?' · likeliest '+m.likeliestScore:"")+'</div>';
 }
-function matchCard(m){
- return '<article class="card" style="--ac:'+color(m.home)+'" data-match="'+m.id+'" tabindex="0">'
- +'<div class="teams"><div class="team"><span class="badge" style="background:'+color(m.home)+'">'+code(m.home)+'</span><div class="tname">'+m.home+'</div></div>'
- +'<div><div class="vs">VS</div><div class="kick">'+fmtKick(m.kickoff)+'</div></div>'
- +'<div class="team r"><span class="badge" style="background:'+color(m.away)+'">'+code(m.away)+'</span><div class="tname">'+m.away+'</div></div></div>'
- +probHTML(m)
- +'<div class="strip"><span>'+strip(m.home)+'</span><span class="venue">'+(m.venue||m.competition)+'</span><span>'+strip(m.away)+'</span></div></article>';
+function tier(p){return p<0.4?"coin flip":p<0.55?"lean":p<0.7?"strong":"heavy favorite";}
+function teamLine(t){const s=stand[t];return '<div class="teamline"><span class="badge" style="background:'+color(t)+'">'+code(t)+'</span><span class="nm">'+short(t)+'</span>'+(s?'<span class="rk">#'+s.rank+'</span>':"")+'</div>';}
+function matchRow(m){
+ return '<article class="row" data-match="'+m.id+'" tabindex="0" aria-label="'+m.home+' versus '+m.away+'">'
+ +'<div class="time">'+fmtTime(m.kickoff)+'<small>'+dtf({weekday:"short"}).format(new Date(m.kickoff))+'</small></div>'
+ +'<div>'+teamLine(m.home)+teamLine(m.away)+'</div>'
+ +'<div class="rail">'+rail(m)+'</div></article>';
 }
-// Hero: next match
 const next=DATA.matches[0];
-document.getElementById("hero").innerHTML=
- '<div class="eyebrow">Next up · '+next.competition+'</div>'
- +'<div style="margin-top:10px;display:flex;gap:8px;align-items:center"><span class="badge" style="background:'+color(next.home)+'">'+code(next.home)+'</span><span style="font-weight:800;color:#c8d8ca">vs</span><span class="badge" style="background:'+color(next.away)+'">'+code(next.away)+'</span></div>'
- +'<h1>'+next.home+' vs '+next.away+'</h1>'
- +'<div class="meta">'+fmtKick(next.kickoff)+(next.venue?" · "+next.venue:"")+'</div>'
- +(next.homeProb==null
-   ? (windowOpen(next)?'<span class="count">'+EXPIRED+'</span>':'<span class="count">Prediction unlocks in <span data-unlock="'+unlock(next).toISOString()+'">'+until(unlock(next))+'</span></span>')
-   : probHTML(next))
- +'<div class="formstrip"><div><b>'+next.home+'</b><br>'+strip(next.home)+'</div><div style="text-align:right"><b>'+next.away+'</b><br>'+strip(next.away)+'</div></div>'
- +'<p class="note" style="color:#c8d8ca;margin:12px 0 0">The model calls it about 36 hours before kickoff. The call gets locked in, then graded after the match.</p>'
- +'<div style="text-align:right;font-size:12px;font-weight:800;color:var(--gold);margin-top:10px">Tap for detail ›</div>';
-if(windowOpen(next))document.getElementById("updatedLine").innerHTML="Data as of Dec 23, 2026<br>prediction window open — snapshot taken before unlock";
-document.getElementById("hero").addEventListener("click",()=>openSheet(next.id));
-// Count-up tiles
-function countUp(el,target){const t0=performance.now();function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=(target*k).toFixed(1)+"%";if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
-countUp(document.getElementById("tileTitle"),76.8);countUp(document.getElementById("tileRel"),89.9);
-// Matches + drama sorts
-let sortMode="kickoff";
+const hero=document.getElementById("hero");
+hero.style.setProperty("--hc",color(next.home));hero.style.setProperty("--ac2",color(next.away));
+hero.innerHTML='<div class="eyebrow"><span>Next up · '+next.competition+'</span><span>›</span></div>'
+ +'<div class="duel"><span class="code">'+code(next.home)+'</span><span class="orb">'+(next.homeProb==null?"36H":"VS")+'</span><span class="code">'+code(next.away)+'</span></div>'
+ +'<h1>'+next.home+' vs '+next.away+'</h1><div class="meta">'+fmtKick(next.kickoff)+(next.venue?" · "+next.venue:"")+'</div>'
+ +(next.homeProb==null?(windowOpen(next)?'<span class="count">'+EXPIRED+'</span>':'<span class="count">Unlocks in <span data-unlock="'+unlock(next).toISOString()+'">'+until(unlock(next))+'</span></span>'):'<div style="margin-top:10px">'+rail(next)+'</div>')
+ +'<div class="formline"><span>'+code(next.home)+' '+(stand[next.home]?"#"+stand[next.home].rank+" · "+stand[next.home].points+" pts":"")+dots(next.home)+'</span><span>'+code(next.away)+' '+(stand[next.away]?"#"+stand[next.away].rank+" · "+stand[next.away].points+" pts":"")+dots(next.away)+'</span></div>';
+hero.addEventListener("click",()=>openSheet(next.id));
+if(windowOpen(next)){document.getElementById("statusLine").innerHTML='Data by <a href="https://golviva.com">Golviva</a> · Dec 23<br>window open — pre-unlock snapshot';
+ document.getElementById("expiredBanner").innerHTML='<div class="banner">'+EXPIRED+'. No probability is shown rather than a made-up one.</div>';}
+let filter="all",sortMode="kickoff",uclOpen=false;
+const allLocked=DATA.matches.every(m=>m.homeProb==null);
+if(allLocked)document.querySelectorAll("#chips [data-sort]").forEach(b=>b.style.display="none");
 function renderMatches(){
- let ms=[...DATA.matches];
+ let ms=DATA.matches.filter(m=>filter==="all"||m.competition===filter);
  const gap=m=>{const h=stand[m.home],a=stand[m.away];return(h&&a)?Math.abs(h.rank-a.rank):99;};
- if(sortMode==="closest")ms.sort((x,y)=>(x.homeProb==null?gap(x)/100:Math.abs(x.homeProb-x.awayProb))-(y.homeProb==null?gap(y)/100:Math.abs(y.homeProb-y.awayProb)));
- if(sortMode==="lopsided")ms.sort((x,y)=>(y.homeProb==null?-gap(y):Math.max(y.homeProb,y.awayProb))-(x.homeProb==null?-gap(x):Math.max(x.homeProb,x.awayProb)));
- if(sortMode==="goals")ms.sort((x,y)=>(((y.xgHome||0)+(y.xgAway||0))-((x.xgHome||0)+(x.xgAway||0)))||(gap(x)-gap(y)));
+ if(sortMode==="closest")ms=[...ms].sort((x,y)=>Math.abs(x.homeProb-x.awayProb)-Math.abs(y.homeProb-y.awayProb));
+ if(sortMode==="lopsided")ms=[...ms].sort((x,y)=>Math.max(y.homeProb,y.awayProb)-Math.max(x.homeProb,x.awayProb));
+ if(sortMode==="goals")ms=[...ms].sort((x,y)=>((y.xgHome||0)+(y.xgAway||0))-((x.xgHome||0)+(x.xgAway||0)));
  let html="",lastKey="";
- for(const m of ms){
-   const key=sortMode==="kickoff"?(m.competition+" · "+fmtDay(m.kickoff)):m.competition;
-   if(key!==lastKey){html+='<h2 class="group">'+key+'</h2>';lastKey=key;}
-   html+=matchCard(m);
+ const ucl=ms.filter(m=>m.competition==="UEFA Champions League");
+ const main=ms.filter(m=>m.competition!=="UEFA Champions League"||uclOpen||filter==="UEFA Champions League"||sortMode!=="kickoff");
+ for(const m of main){
+   const key=sortMode==="kickoff"?(fmtDay(m.kickoff)+" · "+(m.competition==="UEFA Champions League"?"Champions League":"Premier League")):m.competition;
+   if(key!==lastKey){const n=main.filter(x=>(sortMode==="kickoff"?(fmtDay(x.kickoff)+" · "+(x.competition==="UEFA Champions League"?"Champions League":"Premier League")):x.competition)===key).length;
+     html+='<h2 class="group"><span>'+key+'</span><span>'+n+' matches</span></h2>';lastKey=key;}
+   html+=matchRow(m);
+ }
+ if(ucl.length&&!uclOpen&&filter==="all"&&sortMode==="kickoff"){
+   html+='<h2 class="group"><span>Champions League · Jan 19–20</span><span>'+ucl.length+' matches</span></h2>'
+   +'<button class="row collapsed" id="uclToggle"><span><b>Champions League</b><br><span>Real Madrid, Arsenal, Bayern + '+(ucl.length-3)+' more · unlocks Jan 18</span></span><span>Show ›</span></button>';
  }
  document.getElementById("matchList").innerHTML=html;
- document.querySelectorAll("[data-match]").forEach(el=>{
-   el.addEventListener("click",()=>openSheet(+el.dataset.match));
-   el.addEventListener("keydown",e=>{if(e.key==="Enter")openSheet(+el.dataset.match);});
- });
+ document.querySelectorAll("[data-match]").forEach(el=>{el.addEventListener("click",()=>openSheet(+el.dataset.match));el.addEventListener("keydown",e=>{if(e.key==="Enter")openSheet(+el.dataset.match);});});
+ const tg=document.getElementById("uclToggle");if(tg)tg.addEventListener("click",()=>{uclOpen=true;renderMatches();});
 }
-if(DATA.matches.every(m=>m.homeProb==null))document.querySelectorAll("#sorts button:not([data-sort=kickoff])").forEach(b=>b.style.display="none");
 renderMatches();
-document.getElementById("sorts").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- document.querySelectorAll("#sorts button").forEach(x=>x.classList.toggle("on",x===b));
- sortMode=b.dataset.sort;renderMatches();
-});
-// Top picks
+document.getElementById("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.filter){filter=b.dataset.filter;document.querySelectorAll("#chips [data-filter]").forEach(x=>x.classList.toggle("on",x===b));}
+ if(b.dataset.sort){sortMode=sortMode===b.dataset.sort?"kickoff":b.dataset.sort;document.querySelectorAll("#chips [data-sort]").forEach(x=>x.classList.toggle("on",x.dataset.sort===sortMode));}
+ renderMatches();});
 document.getElementById("pickList").innerHTML=
- '<p class="note">Golviva\'s wider picks — latest graded day, <b>Dec 21, 2026</b>. Hit rate '+pct(DATA.golvivaRecord.last30.hitRate,1)
- +' over the last 30 prediction days ('+DATA.golvivaRecord.last30.right+'/'+DATA.golvivaRecord.last30.graded+') — <b>Golviva self-reported, top picks only</b>.</p>'
- +DATA.topPicks.map(p=>'<article class="card pick" style="--ac:'+color(p.away)+'">'
-  +'<div class="stamp '+p.status+'">'+(p.status==="right"?"✓ Right":"✗ Wrong")+'</div>'
-  +'<div class="pct">'+pct(p.probability)+'</div><div class="pred">'+p.prediction+'</div>'
-  +'<div class="note" style="margin:2px 0">'+p.home+' vs '+p.away+' · '+p.competition+' · final '+p.score+' · likeliest was '+p.likeliestScore+'</div>'
-  +probHTML(p)+'</article>').join("");
-// Season
-const maxTitle=Math.max(...DATA.projection.map(p=>p.titleProb));
+ '<h2 class="group"><span>Latest graded day · Dec 21</span><span>152/194 · 78.4%</span></h2>'
+ +'<div class="calib">'+DATA.topPicks.map(p=>'<div><b class="'+(p.status==="right"?"ok":"no")+'">'+pct(p.probability)+'</b>'+(p.status==="right"?"✓ right":"✗ wrong")+'</div>').join("")+'</div>'
+ +'<p class="note">Golviva\'s wider picks. Hit rate 78.4% over the last 30 prediction days (152/194) — <b>Golviva self-reported, top picks only</b>. Confidence vs outcome above: the two most confident calls landed, the two least did not.</p>'
+ +DATA.topPicks.map(p=>'<article class="card pick"><div class="stamp '+p.status+'">'+(p.status==="right"?"✓ Right":"✗ Wrong")+'</div>'
+  +'<div class="picktop"><div class="pct">'+pct(p.probability)+'</div><div><div class="pred">'+p.prediction+'</div>'
+  +'<div class="sub">'+p.home+' vs '+p.away+' · '+p.competition+' · final '+p.score+' · likeliest was '+p.likeliestScore+'</div></div></div>'
+  +'<div style="margin-top:10px">'+rail(p)+'</div></article>').join("");
 document.getElementById("seasonList").innerHTML=
- '<p class="note">Projected Premier League finish. Bars show title chance (top) and relegation danger (bottom). Arrows: current place → projected place.</p>'
- +DATA.projection.map(p=>{
-   const mv=p.placeNow-p.projectedPlace;
-   const arrow=mv>0?'<span class="up">▲ '+mv+'</span>':mv<0?'<span class="down">▼ '+(-mv)+'</span>':'<span>—</span>';
-   return '<div class="row '+(p.projectedPlace<=4?"top4":p.projectedPlace>=18?"rel":"")+'">'
-   +'<div class="rk">'+p.projectedPlace+'</div><div><div class="tm">'+p.team+' '+arrow+'</div>'
+ '<h2 class="group"><span>Projected finish</span><span>Arsenal 76.8% · Ipswich 89.9% down</span></h2>'
+ +'<p class="note">One bar per team: title chance in the top half, relegation danger in the bottom half — same 0–100% scale. Arrows: current place → projected place.</p>'
+ +DATA.projection.map(p=>{const mv=p.placeNow-p.projectedPlace;
+   const arrow=mv>0?'<span class="up">▲'+mv+'</span>':mv<0?'<span class="down">▼'+(-mv)+'</span>':"—";
+   const danger=p.projectedPlace>10;
+   return '<div class="srow '+(p.projectedPlace<=4?"top4":p.projectedPlace>=18?"rel":"")+'"><div class="rk">'+p.projectedPlace+'</div>'
+   +'<div><div class="tm"><span class="badge" style="background:'+color(p.team)+'">'+code(p.team)+'</span> '+short(p.team)+' '+arrow+'</div>'
    +'<div class="sub">now '+p.placeNow+' · '+p.points+' pts · proj. '+p.expectedPoints+' pts</div>'
-   +'<div class="mini"><i style="width:'+(maxTitle?p.titleProb/maxTitle*100:0)+'%"></i></div>'
-   +'<div class="mini danger"><i style="width:'+(p.relegationProb*100)+'%"></i></div></div>'
-   +'<div class="stats">Title '+pct(p.titleProb,1)+'<br>Top 4 '+pct(p.top4Prob)+'<br>Down '+pct(p.relegationProb,1)+'</div></div>';
- }).join("");
-// Record receipts
+   +'<div class="mini'+(danger?" danger":"")+'"><i style="width:'+((danger?p.relegationProb:p.titleProb)*100)+'%"></i></div></div>'
+   +'<div class="stats"><b>'+pct(danger?p.relegationProb:p.titleProb,1)+'</b> '+(danger?"down":"title")+'<br>Top 4 '+pct(p.top4Prob)+'</div></div>';}).join("");
 document.getElementById("recordList").innerHTML=
- '<p class="note">Receipts. Matchday\'s own first predictions freeze when the window opens <b>Dec 24, 5:30 PM MST</b> and get graded after the Dec 26 matches. Until then, here are Golviva\'s graded Dec 21 calls — labeled as theirs, not ours.</p>'
+ '<h2 class="group"><span>Receipts</span><span>graded, unedited</span></h2>'
+ +'<p class="note">Matchday\'s own first predictions freeze <b>Dec 24, 5:30 PM MST</b> and grade after the Dec 26 matches. Until then: Golviva\'s graded Dec 21 calls, labeled as theirs.</p>'
  +DATA.topPicks.map(p=>'<div class="receipt"><div class="lockline">Golviva call · kickoff '+fmtKick(p.kickoff)+'</div>'
-  +'<div class="pred" style="font-weight:900;font-size:17px;margin:6px 0">'+p.home+' vs '+p.away+': '+p.prediction+' — '+pct(p.probability)+'</div>'
-  +'<div class="note" style="margin:0">Final score '+p.score+' · graded <b>'+p.status+'</b> · '+p.competition+'</div></div>').join("")
- +'<h2 class="group">Freezing next</h2>'
- +DATA.matches.slice(0,7).map(m=>'<div class="receipt"><div class="lockline">'+(windowOpen(m)?"Window open — snapshot taken before unlock":"Freezes "+fmtKick(unlock(m).toISOString()))+'</div>'
-  +'<div style="font-weight:850;margin-top:5px">'+m.home+' vs '+m.away+'</div><div class="note" style="margin:2px 0 0">Kickoff '+fmtKick(m.kickoff)+' · graded after full time</div></div>').join("");
-// Detail sheet
+  +'<div class="ttl">'+p.home+' vs '+p.away+': '+p.prediction+' — '+pct(p.probability)+'</div>'
+  +'<div class="note" style="margin:0">Final '+p.score+' · graded <b>'+p.status+'</b> · '+p.competition+'</div></div>').join("")
+ +'<h2 class="group"><span>Freezing next</span><span>Dec 26 slate</span></h2>'
+ +DATA.matches.slice(0,7).map(m=>'<div class="freeze"><b>'+short(m.home)+' vs '+short(m.away)+'</b><span>'+(windowOpen(m)?"window open":"freezes "+fmtShort(unlock(m).toISOString()))+'</span></div>').join("");
 const sheet=document.getElementById("sheet"),back=document.getElementById("sheetBack");
-function tier(p){return p<0.4?"Coin flip":p<0.55?"Lean":p<0.7?"Strong":"Heavy favorite";}
+let curId=null;
+function cmpBars(m){
+ const h=stand[m.home],a=stand[m.away];if(!h||!a)return "";
+ const formPts=s=>s.form.split("").reduce((n,c)=>n+(c==="W"?3:c==="D"?1:0),0);
+ const rows=[["League place (lower is better)",21-h.rank,21-a.rank,"#"+h.rank,"#"+a.rank],["Points",h.points,a.points,h.points,a.points],["Form, last 5 (pts)",formPts(h),formPts(a),formPts(h),formPts(a)]];
+ return '<div class="cmp">'+rows.map(r=>{const tot=r[1]+r[2]||1;return '<div class="lab"><span>'+code(m.home)+' '+r[3]+'</span><span>'+r[0]+'</span><span>'+r[4]+' '+code(m.away)+'</span></div>'
+  +'<div class="track"><i style="width:'+(r[1]/tot*100)+'%;background:'+color(m.home)+'"></i><i style="width:'+(r[2]/tot*100)+'%;background:'+color(m.away)+'"></i></div>';}).join("")+"</div>";
+}
 function openSheet(id){
- const m=DATA.matches.find(x=>x.id===id);if(!m)return;
+ const idx=DATA.matches.findIndex(x=>x.id===id);if(idx<0)return;const m=DATA.matches[idx];curId=id;
  let body="";
  if(m.homeProb==null){
-   body=windowOpen(m)?'<span class="lock">'+EXPIRED+'</span>'
-   +'<p class="note">This snapshot was taken before the model published its call, so no probability is shown here rather than a made-up one.</p>'
-   :'<span class="lock">Prediction opens '+fmtKick(unlock(m).toISOString())+' · in <span data-unlock="'+unlock(m).toISOString()+'">'+until(unlock(m))+'</span></span>'
-   +'<p class="note">No call yet — the model publishes about 36 hours before kickoff, and Matchday freezes it before the match so it can be graded honestly after.</p>';
+   body=(windowOpen(m)?'<div class="banner" style="margin:10px 0">'+EXPIRED+'</div>':'<span class="count" style="background:var(--dark);color:#fff">Unlocks '+fmtKick(unlock(m).toISOString())+' · <span data-unlock="'+unlock(m).toISOString()+'">'+until(unlock(m))+'</span></span>')
+   +cmpBars(m)
+   +'<div class="skel">At unlock, this fills with:<br>▭ win / draw / loss probability bar<br>▭ likeliest score · expected goals<br>▭ likeliest scorers</div>'
+   +'<p class="note">No call yet — the model publishes about 36 hours before kickoff, Matchday freezes it before the match, and it is graded honestly after. Nothing here is invented to fill the gap.</p>';
  }else{
-   const fav=m.homeProb>=m.awayProb?m.home:m.away, fp=Math.max(m.homeProb,m.awayProb);
-   body=probHTML(m)
-   +'<p class="note"><b>'+tier(fp)+':</b> '+fav+' win this about '+Math.max(1,Math.round(fp*10))+' times in 10. Same number, said plainly — still a probability, not a promise.</p>'
-   +(m.xgHome!=null?'<p class="note">Expected goals: '+m.home+' '+m.xgHome+' · '+m.away+' '+m.xgAway
-     +(m.bttsProb!=null?' · both teams score '+pct(m.bttsProb):"")
-     +(m.threePlusProb!=null?' · 3+ goals '+pct(m.threePlusProb):"")+'</p>':"")
-   +(m.scorers&&m.scorers.length?'<p class="note">Likeliest scorers: '+m.scorers.map(s=>s.name+' '+pct(s.probability)).join(" · ")+'</p>':"");
+   const fav=m.homeProb>=m.awayProb?m.home:m.away,fp=Math.max(m.homeProb,m.awayProb),filled=Math.round(fp*10);
+   body='<div style="margin-top:12px">'+rail(m)+'</div>'
+   +'<div class="iconarray" aria-label="Wins about '+filled+' in 10">'+Array.from({length:10},(_,i)=>'<i class="'+(i<filled?"on":"")+'"></i>').join("")+'</div>'
+   +'<p class="note"><b>'+tier(fp)+':</b> '+fav+' win this about '+Math.max(1,filled)+' times in 10. Same number, said plainly — still a probability, not a promise.</p>'
+   +(m.xgHome!=null?'<p class="note">Expected goals: '+m.home+' '+m.xgHome+' · '+m.away+' '+m.xgAway+(m.bttsProb!=null?' · both teams score '+pct(m.bttsProb):"")+(m.threePlusProb!=null?' · 3+ goals '+pct(m.threePlusProb):"")+'</p>':"")
+   +(m.scorers&&m.scorers.length?'<p class="note">Likeliest scorers: '+m.scorers.map(s=>s.name+' '+pct(s.probability)).join(" · ")+'</p>':"")
+   +cmpBars(m);
  }
- sheet.innerHTML='<button class="close" aria-label="Close">×</button>'
-  +'<div class="eyebrow" style="color:var(--green)">'+m.competition+'</div>'
+ const prev=DATA.matches[idx-1],nxt=DATA.matches[idx+1];
+ sheet.innerHTML='<div class="handle"></div><button class="close" aria-label="Close">×</button>'
+  +'<div class="eyebrow" style="color:var(--green)"><span>'+m.competition+'</span></div>'
   +'<h2>'+m.home+' vs '+m.away+'</h2>'
   +'<div class="note" style="margin:2px 0">'+fmtKick(m.kickoff)+(m.venue?" · "+m.venue:"")+'</div>'
-  +'<div class="strip"><span>'+m.home+': '+strip(m.home)+'</span><span>'+m.away+': '+strip(m.away)+'</span></div>'
+  +'<div class="formline" style="color:var(--mut)"><span>'+code(m.home)+' '+(stand[m.home]?"#"+stand[m.home].rank+" · "+stand[m.home].points+" pts":"")+dots(m.home)+'</span><span>'+code(m.away)+' '+(stand[m.away]?"#"+stand[m.away].rank+" · "+stand[m.away].points+" pts":"")+dots(m.away)+'</span></div>'
   +body
   +'<button class="sharebtn" id="shareBtn">Copy share card</button>'
+  +'<div class="prevnext"><button id="prevBtn" '+(prev?"":"disabled style=opacity:.35")+'>‹ '+(prev?short(prev.home)+" v "+short(prev.away):"First match")+'</button>'
+  +'<button id="nextBtn" '+(nxt?"":"disabled style=opacity:.35")+'>'+(nxt?short(nxt.home)+" v "+short(nxt.away):"Last match")+' ›</button></div>'
   +'<p class="note" style="text-align:center"><a href="'+m.url+'">Match on Golviva</a> · probabilities, not promises</p>';
- sheet.classList.add("open");back.classList.add("open");
+ sheet.classList.add("open");back.classList.add("open");sheet.scrollTop=0;
  sheet.querySelector(".close").addEventListener("click",closeSheet);
+ if(prev)document.getElementById("prevBtn").addEventListener("click",()=>openSheet(prev.id));
+ if(nxt)document.getElementById("nextBtn").addEventListener("click",()=>openSheet(nxt.id));
  document.getElementById("shareBtn").addEventListener("click",async()=>{
    const text="MATCHDAY — "+m.home+" vs "+m.away+"\n"+fmtKick(m.kickoff)+(m.venue?" · "+m.venue:"")+"\n"
-     +(m.homeProb==null?"Prediction unlocks "+fmtKick(unlock(m).toISOString())+" (36h before kickoff), locked in and graded after."
-       :code(m.home)+" "+pct(m.homeProb)+" · Draw "+pct(m.drawProb)+" · "+code(m.away)+" "+pct(m.awayProb)
-        +(m.likeliestScore?"\nLikeliest score "+m.likeliestScore:""))
-     +"\nProbabilities, not promises. Data by Golviva: "+m.url;
+    +(m.homeProb==null?"Prediction unlocks "+fmtKick(unlock(m).toISOString())+" (36h before kickoff), locked in and graded after."
+      :code(m.home)+" "+pct(m.homeProb)+" · Draw "+pct(m.drawProb)+" · "+code(m.away)+" "+pct(m.awayProb)+(m.likeliestScore?"\nLikeliest score "+m.likeliestScore:""))
+    +"\nProbabilities, not promises. Data by Golviva: "+m.url;
    try{await navigator.clipboard.writeText(text);document.getElementById("shareBtn").textContent="Copied — paste it anywhere";}
    catch(e){prompt("Copy this card:",text);}
  });
 }
 function closeSheet(){sheet.classList.remove("open");back.classList.remove("open");}
 back.addEventListener("click",closeSheet);
-// Tabs
-document.getElementById("tabs").addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
- ["matches","picks","season","record"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
- window.scrollTo({top:0,behavior:"smooth"});
-});
-// Live countdowns
-setInterval(()=>{document.querySelectorAll("[data-unlock]").forEach(el=>{const d=new Date(el.dataset.unlock);if(Date.now()>=d.getTime()){if(el.parentElement)el.parentElement.textContent=EXPIRED;}else el.textContent=until(d);});},1000);
+let touchY=null;
+sheet.addEventListener("touchstart",e=>{touchY=e.touches[0].clientY;},{passive:true});
+sheet.addEventListener("touchend",e=>{if(touchY!=null&&e.changedTouches[0].clientY-touchY>70&&sheet.scrollTop<=0)closeSheet();touchY=null;},{passive:true});
+const scrollPos={};let curTab="matches";
+function showTab(t){scrollPos[curTab]=window.scrollY;curTab=t;
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));
+ ["matches","picks","season","record"].forEach(x=>document.getElementById("tab-"+x).classList.toggle("hidden",x!==t));
+ window.scrollTo(0,scrollPos[t]||0);}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
+document.getElementById("statStrip").addEventListener("click",()=>showTab("season"));
+setInterval(()=>{document.querySelectorAll("[data-unlock]").forEach(el=>{const d=new Date(el.dataset.unlock);
+ if(Date.now()>=d.getTime()){location.reload();}else el.textContent=until(d);});},1000);
 </script>
 </body>
 </html>
