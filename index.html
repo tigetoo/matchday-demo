@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-design="ux-compact-v3">
+<html lang="en" data-design="ux-compact-v4">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -34,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system
 .dots{display:inline-flex;gap:3px;vertical-align:-2px;margin-left:5px}.dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .dots .W{background:#35c463}.dots .D{background:#9aa79d}.dots .L{background:#e0653f}
 .strip{width:100%;margin-top:8px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
-.strip b{font-size:15px}.strip .t b{color:var(--green)}.strip .a b{color:var(--clay)}.strip .chev{color:var(--mut)}
+.strip b{font-size:15px}.trackstrip{height:38px;margin-top:6px;font-size:11.5px}.trackstrip b{font-size:13px;color:var(--green)}.strip .t b{color:var(--green)}.strip .a b{color:var(--clay)}.strip .chev{color:var(--mut)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:750;cursor:pointer;min-height:32px}
 .chips button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
@@ -113,6 +113,7 @@ footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-
 <section id="tab-matches" class="tabpage">
   <section class="hero" id="hero"></section>
   <button class="strip" id="statStrip"><span class="t">ARS title <b>76.8%</b></span><span class="a">IPS down <b>89.9%</b></span><span class="chev">Season ›</span></button>
+  <button class="strip trackstrip" id="trackStrip"><span>Track record <b>152/194 · 78.4%</b> Golviva, self-reported</span><span>ours starts Dec 26 ›</span></button>
   <div id="expiredBanner"></div>
   <div class="chips" id="chips">
     <button data-filter="all" class="on">All</button>
@@ -326,7 +327,11 @@ document.getElementById("seasonList").innerHTML=
    +'<div class="mini'+(danger?" danger":"")+'"><i style="width:'+((danger?p.relegationProb:p.titleProb)*100)+'%"></i></div></div>'
    +'<div class="stats"><b>'+pct(danger?p.relegationProb:p.titleProb,1)+'</b> '+(danger?"down":"title")+'<br>Top 4 '+pct(p.top4Prob)+'</div></div>';}).join("");
 document.getElementById("recordList").innerHTML=
- '<h2 class="group"><span>Receipts</span><span>graded, unedited</span></h2>'
+ '<h2 class="group"><span>Track record</span><span>past + measuring from today</span></h2>'
+ +'<div class="calib"><div><b>152/194</b>78.4% · last 30 days</div><div><b>28/36</b>77.8% · last 7 days</div><div><b>0</b>ours graded yet</div></div>'
+ +'<p class="note"><b>The past (theirs):</b> Golviva self-reported, top picks only. Why it matters: when the model calls something likely, it lands at about the rate it claims — calibrated probabilities, not certainties. Dec 21 receipts below are the worked example: 91% and 80% calls right, 73% and 64% calls wrong.</p>'
+ +'<p class="note"><b>Measuring from today (ours):</b> Matchday freezes its own predictions before kickoff starting with the Dec 26 slate and grades them after full time. Our record starts at zero and builds in public here — no backfilling, no editing after the fact.</p>'
+ +'<h2 class="group"><span>Receipts</span><span>graded, unedited</span></h2>'
  +'<p class="note">Matchday\'s own first predictions freeze <b>Dec 24, 5:30 PM MST</b> and grade after the Dec 26 matches. Until then: Golviva\'s graded Dec 21 calls, labeled as theirs.</p>'
  +DATA.topPicks.map(p=>'<div class="receipt"><div class="lockline">Golviva call · kickoff '+fmtKick(p.kickoff)+'</div>'
   +'<div class="ttl">'+p.home+' vs '+p.away+': '+p.prediction+' — '+pct(p.probability)+'</div>'
@@ -395,6 +400,7 @@ function showTab(t){scrollPos[curTab]=window.scrollY;curTab=t;
  window.scrollTo(0,scrollPos[t]||0);}
 document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
 document.getElementById("statStrip").addEventListener("click",()=>showTab("season"));
+document.getElementById("trackStrip").addEventListener("click",()=>showTab("record"));
 setInterval(()=>{document.querySelectorAll("[data-unlock]").forEach(el=>{const d=new Date(el.dataset.unlock);
  if(Date.now()>=d.getTime()){location.reload();}else el.textContent=until(d);});},1000);
 </script>
