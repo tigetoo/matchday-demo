@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-design="ux-compact-v2">
+<html lang="en" data-design="ux-compact-v3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,17 +20,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.35 -apple-system
 .wordmark .bar i{flex:1}.wordmark .bar i:nth-child(1){background:var(--green);flex:1.6}.wordmark .bar i:nth-child(2){background:var(--grey)}.wordmark .bar i:nth-child(3){background:var(--clay);flex:1.2}
 .status{font-size:10.5px;color:var(--mut);text-align:right;line-height:1.3;font-weight:700}
 .status a{color:inherit}
-.hero{cursor:pointer;margin-top:10px;color:#f2f7f0;border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;background:linear-gradient(105deg,var(--hc,#17452a) 0%,var(--dark) 52%,var(--ac2,#3a1d12) 100%)}
+.hero{cursor:pointer;margin-top:8px;color:#f2f7f0;border-radius:14px;padding:10px 12px;position:relative;overflow:hidden;background:linear-gradient(105deg,var(--hc,#17452a) 0%,var(--dark) 52%,var(--ac2,#3a1d12) 100%)}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 38px,rgba(255,255,255,.04) 38px 76px),linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.38))}
 .hero>*{position:relative}
 .eyebrow{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--gold);text-transform:uppercase;display:flex;justify-content:space-between}
-.duel{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
-.duel .code{font-size:30px;font-weight:900;letter-spacing:.02em;line-height:1}
-.duel .orb{width:44px;height:44px;border:2px dashed rgba(255,255,255,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--gold);flex:none}
-.hero h1{font-size:19px;line-height:1.1;margin:7px 0 2px;font-weight:850;letter-spacing:-.01em}
-.hero .meta{color:#d3e2d4;font-size:12px}
-.count{display:inline-block;margin-top:9px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:6px 10px;border-radius:999px;font-weight:800;font-size:12.5px;min-width:21ch;text-align:center}
-.formline{margin-top:8px;font-size:11px;color:#dbe7dc;display:flex;justify-content:space-between;gap:8px}
+.duel{display:flex;align-items:center;gap:8px;margin-top:5px}
+.duel .code{font-size:17px;font-weight:900;letter-spacing:.02em;line-height:1}
+.duel .orb{width:26px;height:26px;font-size:8px;border:2px dashed rgba(255,255,255,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--gold);flex:none}
+.hero h1{font-size:15px;line-height:1.15;margin:4px 0 1px;display:inline;font-weight:850;letter-spacing:-.01em}
+.hero .meta{color:#d3e2d4;font-size:11.5px;display:inline;margin-left:6px}
+.count{display:inline-block;margin-top:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:5px 9px;border-radius:999px;font-weight:800;font-size:12px;min-width:21ch;text-align:center}
+.formline{margin-top:6px;font-size:11px;color:#dbe7dc;display:flex;justify-content:space-between;gap:8px}
 .dots{display:inline-flex;gap:3px;vertical-align:-2px;margin-left:5px}.dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .dots .W{background:#35c463}.dots .D{background:#9aa79d}.dots .L{background:#e0653f}
 .strip{width:100%;margin-top:8px;height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink);font:inherit;font-size:12px;font-weight:750;cursor:pointer}
@@ -268,8 +268,8 @@ const next=DATA.matches[0];
 const hero=document.getElementById("hero");
 hero.style.setProperty("--hc",color(next.home));hero.style.setProperty("--ac2",color(next.away));
 hero.innerHTML='<div class="eyebrow"><span>Next up · '+next.competition+'</span><span>›</span></div>'
- +'<div class="duel"><span class="code">'+code(next.home)+'</span><span class="orb">'+(next.homeProb==null?"36H":"VS")+'</span><span class="code">'+code(next.away)+'</span></div>'
- +'<h1>'+next.home+' vs '+next.away+'</h1><div class="meta">'+fmtKick(next.kickoff)+(next.venue?" · "+next.venue:"")+'</div>'
+ +'<div class="duel"><span class="badge" style="background:'+color(next.home)+'">'+code(next.home)+'</span><h1>'+next.home+' vs '+next.away+'</h1><span class="badge" style="background:'+color(next.away)+'">'+code(next.away)+'</span></div>'
+ +'<div class="meta">'+fmtKick(next.kickoff)+(next.venue?" · "+next.venue:"")+'</div>'
  +(next.homeProb==null?(windowOpen(next)?'<span class="count">'+EXPIRED+'</span>':'<span class="count">Unlocks in <span data-unlock="'+unlock(next).toISOString()+'">'+until(unlock(next))+'</span></span>'):'<div style="margin-top:10px">'+rail(next)+'</div>')
  +'<div class="formline"><span>'+code(next.home)+' '+(stand[next.home]?"#"+stand[next.home].rank+" · "+stand[next.home].points+" pts":"")+dots(next.home)+'</span><span>'+code(next.away)+' '+(stand[next.away]?"#"+stand[next.away].rank+" · "+stand[next.away].points+" pts":"")+dots(next.away)+'</span></div>';
 hero.addEventListener("click",()=>openSheet(next.id));
