@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Matchday — predictions, locked before kickoff">
+<meta property="og:description" content="Soccer predictions locked before kickoff and graded after. Probabilities, not promises. Data by Golviva.">
 <meta name="description" content="Matchday — soccer predictions, locked before kickoff and graded after. Arsenal 76.8% title chance; Crystal Palace vs Arsenal Dec 27. Data by Golviva.">
 <title>Matchday — predictions, locked before kickoff</title>
 <style>
@@ -15,7 +18,7 @@ header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
 .wordmark .bar{display:inline-flex;width:34px;height:7px;border-radius:4px;overflow:hidden;vertical-align:middle;margin-left:8px}
 .wordmark .bar i{flex:1}.wordmark .bar i:nth-child(1){background:var(--green);flex:1.6}.wordmark .bar i:nth-child(2){background:var(--grey)}.wordmark .bar i:nth-child(3){background:var(--clay);flex:1.2}
 .updated{font-size:11px;color:var(--mut);text-align:right;line-height:1.35}
-.hero{background:linear-gradient(150deg,var(--dark2),var(--dark) 65%);color:#f2f7f0;border-radius:20px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero{cursor:pointer;background:linear-gradient(150deg,var(--dark2),var(--dark) 65%);color:#f2f7f0;border-radius:20px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.035) 46px 92px)}
 .hero>*{position:relative}
 .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--gold);text-transform:uppercase}
@@ -45,7 +48,7 @@ h2.group{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(
 .tname{font-weight:850;font-size:16px;margin-top:5px;overflow-wrap:anywhere}
 .vs{color:var(--mut);font-weight:800;font-size:12px;text-align:center}
 .kick{font-size:11px;color:var(--mut);text-align:center;margin-top:2px;font-variant-numeric:tabular-nums}
-.strip{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+.strip{display:flex;justify-content:space-between;gap:8px}.strip>span{white-space:nowrap;flex:none}.strip>.venue{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis}font-size:11px;color:var(--mut);margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
 .lock{display:inline-block;margin-top:9px;background:rgba(232,185,62,.18);border:1px solid rgba(232,185,62,.55);color:inherit;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800}
 .probbar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin-top:11px}
 .probbar i{display:block;transition:width .8s ease}
@@ -82,13 +85,13 @@ footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-
 <div class="wrap">
 <header>
   <div class="wordmark">MATCHDAY<span class="bar"><i></i><i></i><i></i></span></div>
-  <div class="updated">Data as of Dec 23, 2026<br>predictions unlock Dec 24, 5:30 PM MST</div>
+  <div class="updated" id="updatedLine">Data as of Dec 23, 2026<br>predictions unlock Dec 24, 5:30 PM MST</div>
 </header>
 
 <section class="hero" id="hero"></section>
 
 <section class="tiles">
-  <div class="tile title"><div class="big" id="tileTitle">76.8%</div><div class="lab"><b>Arsenal</b> to win the Premier League — the model's biggest number right now.</div></div>
+  <div class="tile title"><div class="big" id="tileTitle">76.8%</div><div class="lab"><b>Arsenal</b> to win the Premier League — the model's title favorite.</div></div>
   <div class="tile alarm"><div class="big" id="tileRel">89.9%</div><div class="lab"><b>Ipswich</b> to be relegated. The danger end of the same model.</div></div>
 </section>
 
@@ -222,8 +225,11 @@ const fmtDay=iso=>new Intl.DateTimeFormat("en-US",{timeZone:"America/Denver",wee
 const unlock=m=>new Date(new Date(m.kickoff).getTime()-36*3600*1000);
 function until(d){let s=Math.max(0,Math.floor((d-Date.now())/1000));const dd=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),mi=Math.floor(s%3600/60),se=s%60;
  return (dd?dd+"d ":"")+h+"h "+String(mi).padStart(2,"0")+"m "+String(se).padStart(2,"0")+"s";}
+const windowOpen=m=>m.homeProb==null&&Date.now()>=unlock(m).getTime();
+const EXPIRED="Prediction window open — this snapshot was taken before unlock";
 function strip(t){const s=stand[t];return s?("#"+s.rank+" · "+s.points+" pts · "+s.form):"Champions League";}
 function probHTML(m){
+ if(windowOpen(m))return '<span class="lock">'+EXPIRED+'</span>';
  if(m.homeProb==null)return '<span class="lock">Prediction opens '+fmtKick(unlock(m).toISOString())+' · in <span data-unlock="'+unlock(m).toISOString()+'">'+until(unlock(m))+'</span></span>';
  const h=Math.round(m.homeProb*100),a=Math.round(m.awayProb*100),d=100-h-a;
  return '<div class="probbar" role="img" aria-label="Home '+h+' percent, draw '+d+' percent, away '+a+' percent">'
@@ -237,18 +243,22 @@ function matchCard(m){
  +'<div><div class="vs">VS</div><div class="kick">'+fmtKick(m.kickoff)+'</div></div>'
  +'<div class="team r"><span class="badge" style="background:'+color(m.away)+'">'+code(m.away)+'</span><div class="tname">'+m.away+'</div></div></div>'
  +probHTML(m)
- +'<div class="strip"><span>'+strip(m.home)+'</span><span>'+(m.venue||m.competition)+'</span><span>'+strip(m.away)+'</span></div></article>';
+ +'<div class="strip"><span>'+strip(m.home)+'</span><span class="venue">'+(m.venue||m.competition)+'</span><span>'+strip(m.away)+'</span></div></article>';
 }
 // Hero: next match
 const next=DATA.matches[0];
 document.getElementById("hero").innerHTML=
- '<div class="eyebrow">Next up · '+next.competition+'</div><h1>'+next.home+' vs '+next.away+'</h1>'
+ '<div class="eyebrow">Next up · '+next.competition+'</div>'
+ +'<div style="margin-top:10px;display:flex;gap:8px;align-items:center"><span class="badge" style="background:'+color(next.home)+'">'+code(next.home)+'</span><span style="font-weight:800;color:#c8d8ca">vs</span><span class="badge" style="background:'+color(next.away)+'">'+code(next.away)+'</span></div>'
+ +'<h1>'+next.home+' vs '+next.away+'</h1>'
  +'<div class="meta">'+fmtKick(next.kickoff)+(next.venue?" · "+next.venue:"")+'</div>'
  +(next.homeProb==null
-   ? '<span class="count">Prediction unlocks in <span data-unlock="'+unlock(next).toISOString()+'">'+until(unlock(next))+'</span></span>'
+   ? (windowOpen(next)?'<span class="count">'+EXPIRED+'</span>':'<span class="count">Prediction unlocks in <span data-unlock="'+unlock(next).toISOString()+'">'+until(unlock(next))+'</span></span>')
    : probHTML(next))
  +'<div class="formstrip"><div><b>'+next.home+'</b><br>'+strip(next.home)+'</div><div style="text-align:right"><b>'+next.away+'</b><br>'+strip(next.away)+'</div></div>'
- +'<p class="note" style="color:#c8d8ca;margin:12px 0 0">The model calls it about 36 hours before kickoff. The call gets locked in, then graded after the match.</p>';
+ +'<p class="note" style="color:#c8d8ca;margin:12px 0 0">The model calls it about 36 hours before kickoff. The call gets locked in, then graded after the match.</p>'
+ +'<div style="text-align:right;font-size:12px;font-weight:800;color:var(--gold);margin-top:10px">Tap for detail ›</div>';
+if(windowOpen(next))document.getElementById("updatedLine").innerHTML="Data as of Dec 23, 2026<br>prediction window open — snapshot taken before unlock";
 document.getElementById("hero").addEventListener("click",()=>openSheet(next.id));
 // Count-up tiles
 function countUp(el,target){const t0=performance.now();function f(t){const k=Math.min(1,(t-t0)/900);el.textContent=(target*k).toFixed(1)+"%";if(k<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
@@ -273,6 +283,7 @@ function renderMatches(){
    el.addEventListener("keydown",e=>{if(e.key==="Enter")openSheet(+el.dataset.match);});
  });
 }
+if(DATA.matches.every(m=>m.homeProb==null))document.querySelectorAll("#sorts button:not([data-sort=kickoff])").forEach(b=>b.style.display="none");
 renderMatches();
 document.getElementById("sorts").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -305,11 +316,11 @@ document.getElementById("seasonList").innerHTML=
 // Record receipts
 document.getElementById("recordList").innerHTML=
  '<p class="note">Receipts. Matchday\'s own first predictions freeze when the window opens <b>Dec 24, 5:30 PM MST</b> and get graded after the Dec 26 matches. Until then, here are Golviva\'s graded Dec 21 calls — labeled as theirs, not ours.</p>'
- +DATA.topPicks.map(p=>'<div class="receipt"><div class="lockline">Locked before kickoff · '+fmtKick(p.kickoff)+'</div>'
+ +DATA.topPicks.map(p=>'<div class="receipt"><div class="lockline">Golviva call · kickoff '+fmtKick(p.kickoff)+'</div>'
   +'<div class="pred" style="font-weight:900;font-size:17px;margin:6px 0">'+p.home+' vs '+p.away+': '+p.prediction+' — '+pct(p.probability)+'</div>'
   +'<div class="note" style="margin:0">Final score '+p.score+' · graded <b>'+p.status+'</b> · '+p.competition+'</div></div>').join("")
  +'<h2 class="group">Freezing next</h2>'
- +DATA.matches.slice(0,7).map(m=>'<div class="receipt"><div class="lockline">Freezes '+fmtKick(unlock(m).toISOString())+'</div>'
+ +DATA.matches.slice(0,7).map(m=>'<div class="receipt"><div class="lockline">'+(windowOpen(m)?"Window open — snapshot taken before unlock":"Freezes "+fmtKick(unlock(m).toISOString()))+'</div>'
   +'<div style="font-weight:850;margin-top:5px">'+m.home+' vs '+m.away+'</div><div class="note" style="margin:2px 0 0">Kickoff '+fmtKick(m.kickoff)+' · graded after full time</div></div>').join("");
 // Detail sheet
 const sheet=document.getElementById("sheet"),back=document.getElementById("sheetBack");
@@ -318,7 +329,9 @@ function openSheet(id){
  const m=DATA.matches.find(x=>x.id===id);if(!m)return;
  let body="";
  if(m.homeProb==null){
-   body='<span class="lock">Prediction opens '+fmtKick(unlock(m).toISOString())+' · in <span data-unlock="'+unlock(m).toISOString()+'">'+until(unlock(m))+'</span></span>'
+   body=windowOpen(m)?'<span class="lock">'+EXPIRED+'</span>'
+   +'<p class="note">This snapshot was taken before the model published its call, so no probability is shown here rather than a made-up one.</p>'
+   :'<span class="lock">Prediction opens '+fmtKick(unlock(m).toISOString())+' · in <span data-unlock="'+unlock(m).toISOString()+'">'+until(unlock(m))+'</span></span>'
    +'<p class="note">No call yet — the model publishes about 36 hours before kickoff, and Matchday freezes it before the match so it can be graded honestly after.</p>';
  }else{
    const fav=m.homeProb>=m.awayProb?m.home:m.away, fp=Math.max(m.homeProb,m.awayProb);
@@ -359,7 +372,7 @@ document.getElementById("tabs").addEventListener("click",e=>{
  window.scrollTo({top:0,behavior:"smooth"});
 });
 // Live countdowns
-setInterval(()=>{document.querySelectorAll("[data-unlock]").forEach(el=>{el.textContent=until(new Date(el.dataset.unlock));});},1000);
+setInterval(()=>{document.querySelectorAll("[data-unlock]").forEach(el=>{const d=new Date(el.dataset.unlock);if(Date.now()>=d.getTime()){if(el.parentElement)el.parentElement.textContent=EXPIRED;}else el.textContent=until(d);});},1000);
 </script>
 </body>
 </html>
