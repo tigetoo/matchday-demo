@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Matchday — predictions, locked before kickoff">
 <meta property="og:description" content="Soccer predictions locked before kickoff and graded after. Probabilities, not promises. Data by Golviva.">
-<meta name="description" content="Matchday — soccer predictions, locked before kickoff and graded after. Arsenal 76.8% title chance; Crystal Palace vs Arsenal Dec 27. Data by Golviva.">
+<meta name="description" content="Matchday — soccer predictions, locked before kickoff and graded after. Arsenal 77.2% title chance; Aston Villa vs Leeds Dec 26. Data by Golviva.">
 <title>Matchday — predictions, locked before kickoff</title>
 <style>
 :root{--bg:#f4f1e8;--card:#fffdf7;--ink:#14201a;--mut:#68766d;--line:#e0dac9;--green:#147a3d;--clay:#c2532f;--grey:#9aa79d;--dark:#0d2417;--dark2:#17452a;--gold:#e8b93e;--bar:rgba(244,241,232,.92)}
@@ -107,12 +107,12 @@ footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-
 <div class="wrap">
 <header class="appbar">
   <div class="wordmark">MATCHDAY<span class="bar"><i></i><i></i><i></i></span></div>
-  <div class="status" id="statusLine">Data by <a href="https://golviva.com">Golviva</a> · Dec 23<br>unlocks Dec 24, 5:30 PM MST</div>
+  <div class="status" id="statusLine">Data by <a href="https://golviva.com">Golviva</a> · Dec 25<br>6 of 7 Boxing Day predictions live</div>
 </header>
 <main>
 <section id="tab-matches" class="tabpage">
   <section class="hero" id="hero"></section>
-  <button class="strip" id="statStrip"><span class="t">ARS title <b>76.8%</b></span><span class="a">IPS down <b>89.9%</b></span><span class="chev">Season ›</span></button>
+  <button class="strip" id="statStrip"><span class="t">ARS title <b>77.2%</b></span><span class="a">IPS down <b>89.2%</b></span><span class="chev">Season ›</span></button>
   <button class="strip trackstrip" id="trackStrip"><span>Track record <b>152/194 · 78.4%</b> Golviva, self-reported</span><span>ours starts Dec 26 ›</span></button>
   <div id="expiredBanner"></div>
   <div class="chips" id="chips">
@@ -130,7 +130,7 @@ footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-
 <section id="tab-season" class="tabpage hidden"><div id="seasonList"></div></section>
 <section id="tab-record" class="tabpage hidden"><div id="recordList"></div></section>
 </main>
-<footer>Predictions and data by <a href="https://golviva.com">Golviva</a>. Probabilities, not certainties.<br>No betting odds, no betting advice. Snapshot demo — data as of Dec 23, 2026.</footer>
+<footer>Predictions and data by <a href="https://golviva.com">Golviva</a>. Probabilities, not certainties.<br>No betting odds, no betting advice. Snapshot demo — data as of Dec 25, 2026.</footer>
 </div>
 <nav class="bottom" id="tabs"><div class="in">
 <button data-tab="matches" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M21 9l-6 .2M18 20l-3.1-7.2M6 20l3.1-7.2M3 9l6 .2"/></svg>Matches</button>
@@ -142,80 +142,101 @@ footer{font-size:11px;color:var(--mut);line-height:1.6;text-align:center;margin-
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <script>
 const DATA = {
-lastRefreshAt:"2026-12-24T06:48:51.171Z", picksDay:"2026-12-21",
+lastRefreshAt:"2026-12-25T08:27:03.708Z", picksDay:"2026-12-21",
 golvivaRecord:{last7:{right:28,graded:36,hitRate:0.778},last30:{right:152,graded:194,hitRate:0.784}},
-// [id, competition, home, away, kickoffUTC, venue, url, homeProb, drawProb, awayProb, likeliestScore, likeliestScoreProb, xgHome, xgAway, bttsProb, threePlusProb]
+// [id, competition, home, away, kickoffUTC, venue, url, homeProb, drawProb, awayProb, likeliestScore, likeliestScoreProb, xgHome, xgAway, bttsProb, threePlusProb, scorers[[name,team,prob]], status, homeGoals, awayGoals, gradedResult, exactScoreHit, predictionBeforeKickoff]
 matches:[
-[1557527,"Premier League","Aston Villa","Leeds","2026-12-26T12:30:00Z","Villa Park","https://golviva.com/matches/aston-villa-vs-leeds-1557527",null,null,null,null,null,null,null,null,null],
-[1557530,"Premier League","Everton","Sunderland","2026-12-26T15:00:00Z","Hill Dickinson Stadium","https://golviva.com/matches/everton-vs-sunderland-1557530",null,null,null,null,null,null,null,null,null],
-[1557531,"Premier League","Fulham","Brighton","2026-12-26T15:00:00Z","Craven Cottage","https://golviva.com/matches/fulham-vs-brighton-1557531",null,null,null,null,null,null,null,null,null],
-[1557533,"Premier League","Ipswich","Brentford","2026-12-26T15:00:00Z","Portman Road","https://golviva.com/matches/ipswich-vs-brentford-1557533",null,null,null,null,null,null,null,null,null],
-[1557536,"Premier League","Tottenham","Bournemouth","2026-12-26T15:00:00Z","Tottenham Hotspur Stadium","https://golviva.com/matches/tottenham-vs-bournemouth-1557536",null,null,null,null,null,null,null,null,null],
-[1557532,"Premier League","Hull City","Liverpool","2026-12-26T17:30:00Z","MKM Stadium","https://golviva.com/matches/hull-city-vs-liverpool-1557532",null,null,null,null,null,null,null,null,null],
-[1557535,"Premier League","Newcastle","Manchester City","2026-12-26T20:00:00Z","St. James' Park","https://golviva.com/matches/newcastle-vs-manchester-city-1557535",null,null,null,null,null,null,null,null,null],
-[1557528,"Premier League","Coventry","Chelsea","2026-12-27T14:00:00Z","Coventry Building Society Arena","https://golviva.com/matches/coventry-vs-chelsea-1557528",null,null,null,null,null,null,null,null,null],
-[1557534,"Premier League","Manchester United","Nottingham Forest","2026-12-27T16:30:00Z","Old Trafford","https://golviva.com/matches/manchester-united-vs-nottingham-forest-1557534",null,null,null,null,null,null,null,null,null],
-[1557529,"Premier League","Crystal Palace","Arsenal","2026-12-27T19:00:00Z","Selhurst Park","https://golviva.com/matches/crystal-palace-vs-arsenal-1557529",null,null,null,null,null,null,null,null,null],
-[1557542,"Premier League","Hull City","Leeds","2026-12-29T19:30:00Z","MKM Stadium","https://golviva.com/matches/hull-city-vs-leeds-1557542",null,null,null,null,null,null,null,null,null],
-[1557546,"Premier League","Tottenham","Brighton","2026-12-29T19:30:00Z","Tottenham Hotspur Stadium","https://golviva.com/matches/tottenham-vs-brighton-1557546",null,null,null,null,null,null,null,null,null],
-[1557540,"Premier League","Everton","Manchester City","2026-12-29T20:15:00Z","Hill Dickinson Stadium","https://golviva.com/matches/everton-vs-manchester-city-1557540",null,null,null,null,null,null,null,null,null],
-[1557538,"Premier League","Coventry","Brentford","2026-12-30T19:30:00Z","Coventry Building Society Arena","https://golviva.com/matches/coventry-vs-brentford-1557538",null,null,null,null,null,null,null,null,null],
-[1557539,"Premier League","Crystal Palace","Bournemouth","2026-12-30T19:30:00Z","Selhurst Park","https://golviva.com/matches/crystal-palace-vs-bournemouth-1557539",null,null,null,null,null,null,null,null,null],
-[1557541,"Premier League","Fulham","Arsenal","2026-12-30T19:30:00Z","Craven Cottage","https://golviva.com/matches/fulham-vs-arsenal-1557541",null,null,null,null,null,null,null,null,null],
-[1557544,"Premier League","Manchester United","Sunderland","2026-12-30T19:30:00Z","Old Trafford","https://golviva.com/matches/manchester-united-vs-sunderland-1557544",null,null,null,null,null,null,null,null,null],
-[1557545,"Premier League","Newcastle","Nottingham Forest","2026-12-30T19:30:00Z","St. James' Park","https://golviva.com/matches/newcastle-vs-nottingham-forest-1557545",null,null,null,null,null,null,null,null,null],
-[1557537,"Premier League","Aston Villa","Liverpool","2026-12-30T20:15:00Z","Villa Park","https://golviva.com/matches/aston-villa-vs-liverpool-1557537",null,null,null,null,null,null,null,null,null],
-[1557543,"Premier League","Ipswich","Chelsea","2026-12-30T20:15:00Z","Portman Road","https://golviva.com/matches/ipswich-vs-chelsea-1557543",null,null,null,null,null,null,null,null,null],
-[1635638,"UEFA Champions League","Bodo/Glimt","Atletico Madrid","2027-01-19T17:45:00Z","Aspmyra Stadion","https://golviva.com/matches/bodo-glimt-vs-atletico-madrid-1635638",null,null,null,null,null,null,null,null,null],
-[1635668,"UEFA Champions League","Galatasaray","Feyenoord","2027-01-19T17:45:00Z","Rams Park","https://golviva.com/matches/galatasaray-vs-feyenoord-1635668",null,null,null,null,null,null,null,null,null],
-[1635607,"UEFA Champions League","AEK Athens FC","AS Roma","2027-01-19T20:00:00Z","Allwyn Arena","https://golviva.com/matches/aek-athens-fc-vs-as-roma-1635607",null,null,null,null,null,null,null,null,null],
-[1635619,"UEFA Champions League","Aston Villa","Borussia Dortmund","2027-01-19T20:00:00Z","Villa Park","https://golviva.com/matches/aston-villa-vs-borussia-dortmund-1635619",null,null,null,null,null,null,null,null,null],
-[1635657,"UEFA Champions League","FC Porto","Slavia Praha","2027-01-19T20:00:00Z",null,"https://golviva.com/matches/fc-porto-vs-slavia-praha-1635657",null,null,null,null,null,null,null,null,null],
-[1635670,"UEFA Champions League","Inter","Liverpool","2027-01-19T20:00:00Z",null,"https://golviva.com/matches/inter-vs-liverpool-1635670",null,null,null,null,null,null,null,null,null],
-[1635685,"UEFA Champions League","Lille","Slovan Bratislava","2027-01-19T20:00:00Z","Stade Pierre-Mauroy","https://golviva.com/matches/lille-vs-slovan-bratislava-1635685",null,null,null,null,null,null,null,null,null],
-[1635717,"UEFA Champions League","Real Madrid","Lask Linz","2027-01-19T20:00:00Z",null,"https://golviva.com/matches/real-madrid-vs-lask-linz-1635717",null,null,null,null,null,null,null,null,null],
-[1635739,"UEFA Champions League","VfB Stuttgart","Club Brugge KV","2027-01-19T20:00:00Z","MHPArena","https://golviva.com/matches/vfb-stuttgart-vs-club-brugge-kv-1635739",null,null,null,null,null,null,null,null,null],
-[1635660,"UEFA Champions League","Fenerbahçe","Villarreal","2027-01-20T17:45:00Z","Chobani Stadium Fenerbahce Sukru Saracoglu","https://golviva.com/matches/fenerbahce-vs-villarreal-1635660",null,null,null,null,null,null,null,null,null],
-[1635720,"UEFA Champions League","Sabah FA","Napoli","2027-01-20T17:45:00Z","Bank Respublika Arena","https://golviva.com/matches/sabah-fa-vs-napoli-1635720",null,null,null,null,null,null,null,null,null],
-[1635634,"UEFA Champions League","Real Betis","Arsenal","2027-01-20T20:00:00Z","Estadio de La Cartuja","https://golviva.com/matches/real-betis-vs-arsenal-1635634",null,null,null,null,null,null,null,null,null],
-[1635646,"UEFA Champions League","Como","Paris Saint Germain","2027-01-20T20:00:00Z",null,"https://golviva.com/matches/como-vs-paris-saint-germain-1635646",null,null,null,null,null,null,null,null,null],
-[1635678,"UEFA Champions League","Lens","Manchester City","2027-01-20T20:00:00Z","Stade Bollaert-Delelis","https://golviva.com/matches/lens-vs-manchester-city-1635678",null,null,null,null,null,null,null,null,null],
-[1635694,"UEFA Champions League","Manchester United","Bayern München","2027-01-20T20:00:00Z","Old Trafford","https://golviva.com/matches/manchester-united-vs-bayern-munchen-1635694",null,null,null,null,null,null,null,null,null],
-[1635712,"UEFA Champions League","RB Leipzig","Shakhtar Donetsk","2027-01-20T20:00:00Z","Red Bull Arena","https://golviva.com/matches/rb-leipzig-vs-shakhtar-donetsk-1635712",null,null,null,null,null,null,null,null,null],
-[1635734,"UEFA Champions League","Sporting CP","Barcelona","2027-01-20T20:00:00Z",null,"https://golviva.com/matches/sporting-cp-vs-barcelona-1635734",null,null,null,null,null,null,null,null,null],
-[1635743,"UEFA Champions League","Viking","PSV Eindhoven","2027-01-20T20:00:00Z","MHPArena","https://golviva.com/matches/viking-vs-psv-eindhoven-1635743",null,null,null,null,null,null,null,null,null]
-].map(a=>({id:a[0],competition:a[1],home:a[2],away:a[3],kickoff:a[4],venue:a[5],url:a[6],homeProb:a[7],drawProb:a[8],awayProb:a[9],likeliestScore:a[10],likeliestScoreProb:a[11],xgHome:a[12],xgAway:a[13],bttsProb:a[14],threePlusProb:a[15],scorers:[]})),
+[1557527,"Premier League","Aston Villa","Leeds","2026-12-26T12:30:00Z","Villa Park","https://golviva.com/matches/aston-villa-vs-leeds-1557527",0.432,0.268,0.3,"1-1",0.128,1.51,1.22,0.557,0.514,[["D. Calvert-Lewin","Leeds",0.297],["N. Jackson","Aston Villa",0.293],["Alysson Edward","Aston Villa",0.254],["J. Manzambi","Aston Villa",0.191]],"NS",null,null,null,null,true],
+[1557530,"Premier League","Everton","Sunderland","2026-12-26T15:00:00Z","Hill Dickinson Stadium","https://golviva.com/matches/everton-vs-sunderland-1557530",0.5,0.276,0.225,"1-1",0.13,1.51,0.93,0.478,0.439,[["T. Barry","Everton",0.304],["W. Isidor","Sunderland",0.208],["K. Dewsbury-Hall","Everton",0.203],["Tyrique George","Everton",0.115]],"NS",null,null,null,null,true],
+[1557531,"Premier League","Fulham","Brighton","2026-12-26T15:00:00Z","Craven Cottage","https://golviva.com/matches/fulham-vs-brighton-1557531",0.243,0.257,0.501,"1-1",0.122,1.1,1.68,0.549,0.525,[["C. Kostoulas","Brighton",0.228],["Rodrigo Muniz","Fulham",0.223],["D. Gómez","Brighton",0.2],["J. Hinshelwood","Brighton",0.177]],"NS",null,null,null,null,true],
+[1557533,"Premier League","Ipswich","Brentford","2026-12-26T15:00:00Z","Portman Road Stadium","https://golviva.com/matches/ipswich-vs-brentford-1557533",0.194,0.221,0.585,"1-1",0.102,1.12,2.07,0.595,0.618,[["Thiago","Brentford",0.396],["D. Ouattara","Brentford",0.248],["J. Anthony","Brentford",0.233],["J. Enciso","Ipswich",0.191]],"NS",null,null,null,null,true],
+[1557536,"Premier League","Tottenham","Bournemouth","2026-12-26T15:00:00Z","Tottenham Hotspur Stadium","https://golviva.com/matches/tottenham-vs-bournemouth-1557536",0.415,0.261,0.324,"1-1",0.122,1.55,1.35,0.59,0.554,[["D. Solanke","Tottenham",0.271],["J. Maddison","Tottenham",0.234],["Evanilson","Bournemouth",0.208],["M. Tavernier","Bournemouth",0.192]],"NS",null,null,null,null,true],
+[1557532,"Premier League","Hull City","Liverpool","2026-12-26T17:30:00Z","MKM Stadium","https://golviva.com/matches/hull-city-vs-liverpool-1557532",0.175,0.22,0.605,"1-1",0.103,1.02,2.05,0.563,0.591,[["A. Isak","Liverpool",0.379],["C. Gakpo","Liverpool",0.232],["D. Szoboszlai","Liverpool",0.22],["M. Belloumi","Hull City",0.202]],"NS",null,null,null,null,true],
+[1557535,"Premier League","Newcastle","Manchester City","2026-12-26T20:00:00Z","St James' Park","https://golviva.com/matches/newcastle-vs-manchester-city-1557535",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557528,"Premier League","Coventry","Chelsea","2026-12-27T14:00:00Z","Coventry Building Society Arena","https://golviva.com/matches/coventry-vs-chelsea-1557528",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557534,"Premier League","Manchester United","Nottingham Forest","2026-12-27T16:30:00Z","Old Trafford","https://golviva.com/matches/manchester-united-vs-nottingham-forest-1557534",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557529,"Premier League","Crystal Palace","Arsenal","2026-12-27T19:00:00Z","Selhurst Park","https://golviva.com/matches/crystal-palace-vs-arsenal-1557529",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557542,"Premier League","Hull City","Leeds","2026-12-29T19:30:00Z","MKM Stadium","https://golviva.com/matches/hull-city-vs-leeds-1557542",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557546,"Premier League","Tottenham","Brighton","2026-12-29T19:30:00Z","Tottenham Hotspur Stadium","https://golviva.com/matches/tottenham-vs-brighton-1557546",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557540,"Premier League","Everton","Manchester City","2026-12-29T20:15:00Z","Hill Dickinson Stadium","https://golviva.com/matches/everton-vs-manchester-city-1557540",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557538,"Premier League","Coventry","Brentford","2026-12-30T19:30:00Z","Coventry Building Society Arena","https://golviva.com/matches/coventry-vs-brentford-1557538",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557539,"Premier League","Crystal Palace","Bournemouth","2026-12-30T19:30:00Z","Selhurst Park","https://golviva.com/matches/crystal-palace-vs-bournemouth-1557539",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557541,"Premier League","Fulham","Arsenal","2026-12-30T19:30:00Z","Craven Cottage","https://golviva.com/matches/fulham-vs-arsenal-1557541",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557544,"Premier League","Manchester United","Sunderland","2026-12-30T19:30:00Z","Old Trafford","https://golviva.com/matches/manchester-united-vs-sunderland-1557544",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557545,"Premier League","Newcastle","Nottingham Forest","2026-12-30T19:30:00Z","St. James' Park","https://golviva.com/matches/newcastle-vs-nottingham-forest-1557545",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557537,"Premier League","Aston Villa","Liverpool","2026-12-30T20:15:00Z","Villa Park","https://golviva.com/matches/aston-villa-vs-liverpool-1557537",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557543,"Premier League","Ipswich","Chelsea","2026-12-30T20:15:00Z","Portman Road","https://golviva.com/matches/ipswich-vs-chelsea-1557543",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1557552,"Premier League","Leeds","Everton","2027-01-01T20:00:00Z","Elland Road","https://golviva.com/matches/leeds-vs-everton-1557552",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635638,"UEFA Champions League","Bodo/Glimt","Atletico Madrid","2027-01-19T17:45:00Z","Aspmyra Stadion","https://golviva.com/matches/bodo-glimt-vs-atletico-madrid-1635638",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635668,"UEFA Champions League","Galatasaray","Feyenoord","2027-01-19T17:45:00Z","Rams Park","https://golviva.com/matches/galatasaray-vs-feyenoord-1635668",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635607,"UEFA Champions League","AEK Athens FC","AS Roma","2027-01-19T20:00:00Z","Allwyn Arena","https://golviva.com/matches/aek-athens-fc-vs-as-roma-1635607",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635619,"UEFA Champions League","Aston Villa","Borussia Dortmund","2027-01-19T20:00:00Z","Villa Park","https://golviva.com/matches/aston-villa-vs-borussia-dortmund-1635619",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635657,"UEFA Champions League","FC Porto","Slavia Praha","2027-01-19T20:00:00Z",null,"https://golviva.com/matches/fc-porto-vs-slavia-praha-1635657",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635670,"UEFA Champions League","Inter","Liverpool","2027-01-19T20:00:00Z",null,"https://golviva.com/matches/inter-vs-liverpool-1635670",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635685,"UEFA Champions League","Lille","Slovan Bratislava","2027-01-19T20:00:00Z","Stade Pierre-Mauroy","https://golviva.com/matches/lille-vs-slovan-bratislava-1635685",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635717,"UEFA Champions League","Real Madrid","Lask Linz","2027-01-19T20:00:00Z",null,"https://golviva.com/matches/real-madrid-vs-lask-linz-1635717",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635739,"UEFA Champions League","VfB Stuttgart","Club Brugge KV","2027-01-19T20:00:00Z","MHPArena","https://golviva.com/matches/vfb-stuttgart-vs-club-brugge-kv-1635739",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635660,"UEFA Champions League","Fenerbahçe","Villarreal","2027-01-20T17:45:00Z","Chobani Stadium Fenerbahce Sukru Saracoglu","https://golviva.com/matches/fenerbahce-vs-villarreal-1635660",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635720,"UEFA Champions League","Sabah FA","Napoli","2027-01-20T17:45:00Z","Bank Respublika Arena","https://golviva.com/matches/sabah-fa-vs-napoli-1635720",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635634,"UEFA Champions League","Real Betis","Arsenal","2027-01-20T20:00:00Z","Estadio de La Cartuja","https://golviva.com/matches/real-betis-vs-arsenal-1635634",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635646,"UEFA Champions League","Como","Paris Saint Germain","2027-01-20T20:00:00Z",null,"https://golviva.com/matches/como-vs-paris-saint-germain-1635646",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635678,"UEFA Champions League","Lens","Manchester City","2027-01-20T20:00:00Z","Stade Bollaert-Delelis","https://golviva.com/matches/lens-vs-manchester-city-1635678",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635694,"UEFA Champions League","Manchester United","Bayern München","2027-01-20T20:00:00Z","Old Trafford","https://golviva.com/matches/manchester-united-vs-bayern-munchen-1635694",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635712,"UEFA Champions League","RB Leipzig","Shakhtar Donetsk","2027-01-20T20:00:00Z","Red Bull Arena","https://golviva.com/matches/rb-leipzig-vs-shakhtar-donetsk-1635712",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635734,"UEFA Champions League","Sporting CP","Barcelona","2027-01-20T20:00:00Z",null,"https://golviva.com/matches/sporting-cp-vs-barcelona-1635734",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null],
+[1635743,"UEFA Champions League","Viking","PSV Eindhoven","2027-01-20T20:00:00Z","MHPArena","https://golviva.com/matches/viking-vs-psv-eindhoven-1635743",null,null,null,null,null,null,null,null,null,[],"NS",null,null,null,null,null]
+].map(a=>({id:a[0],competition:a[1],home:a[2],away:a[3],kickoff:a[4],venue:a[5],url:a[6],homeProb:a[7],drawProb:a[8],awayProb:a[9],likeliestScore:a[10],likeliestScoreProb:a[11],xgHome:a[12],xgAway:a[13],bttsProb:a[14],threePlusProb:a[15],scorers:(a[16]||[]).map(s=>({name:s[0],team:s[1],probability:s[2]})),status:a[17],homeGoals:a[18],awayGoals:a[19],gradedResult:a[20],exactScoreHit:a[21],predictionBeforeKickoff:a[22]})),
 topPicks:[
-{day:"2026-12-21",competition:"Liga Portugal",home:"Rio Ave",away:"Benfica",kickoff:"2026-12-21T18:45:00Z",prediction:"2 or more goals",probability:0.909,risk:"solid",status:"right",score:"2-5",likeliestScore:"0-2",homeProb:0.065,drawProb:0.12,awayProb:0.815,url:"https://golviva.com/matches/rio-ave-vs-benfica-1575578"},
-{day:"2026-12-21",competition:"LaLiga",home:"Athletic Club",away:"Real Betis",kickoff:"2026-12-21T20:00:00Z",prediction:"2 or more goals",probability:0.799,risk:"solid",status:"right",score:"2-1",likeliestScore:"1-1",homeProb:0.476,drawProb:0.259,awayProb:0.265,url:"https://golviva.com/matches/athletic-club-vs-real-betis-1570494"},
-{day:"2026-12-21",competition:"Premier League",home:"Chelsea",away:"Aston Villa",kickoff:"2026-12-21T20:00:00Z",prediction:"3 or more goals",probability:0.639,risk:"riskier",status:"wrong",score:"0-2",likeliestScore:"1-1",homeProb:0.484,drawProb:0.244,awayProb:0.272,url:"https://golviva.com/matches/chelsea-vs-aston-villa-1557521"},
-{day:"2026-12-21",competition:"Liga Portugal",home:"Famalicao",away:"FC Porto",kickoff:"2026-12-21T20:45:00Z",prediction:"Fewer than 4 goals",probability:0.726,risk:"solid",status:"wrong",score:"3-4",likeliestScore:"0-1",homeProb:0.176,drawProb:0.237,awayProb:0.587,url:"https://golviva.com/matches/famalicao-vs-fc-porto-1575576"}
+{"day":"2026-12-21","competition":"Liga Portugal","home":"Rio Ave","away":"Benfica","kickoff":"2026-12-21T18:45:00Z","prediction":"2 or more goals","probability":0.909,"risk":"solid","status":"right","score":"2-5","likeliestScore":"0-2","homeProb":0.065,"drawProb":0.12,"awayProb":0.815,"url":"https://golviva.com/matches/rio-ave-vs-benfica-1575578"},
+{"day":"2026-12-21","competition":"LaLiga","home":"Athletic Club","away":"Real Betis","kickoff":"2026-12-21T20:00:00Z","prediction":"2 or more goals","probability":0.799,"risk":"solid","status":"right","score":"2-1","likeliestScore":"1-1","homeProb":0.476,"drawProb":0.259,"awayProb":0.265,"url":"https://golviva.com/matches/athletic-club-vs-real-betis-1570494"},
+{"day":"2026-12-21","competition":"Premier League","home":"Chelsea","away":"Aston Villa","kickoff":"2026-12-21T20:00:00Z","prediction":"3 or more goals","probability":0.639,"risk":"riskier","status":"wrong","score":"0-2","likeliestScore":"1-1","homeProb":0.484,"drawProb":0.244,"awayProb":0.272,"url":"https://golviva.com/matches/chelsea-vs-aston-villa-1557521"},
+{"day":"2026-12-21","competition":"Liga Portugal","home":"Famalicao","away":"FC Porto","kickoff":"2026-12-21T20:45:00Z","prediction":"Fewer than 4 goals","probability":0.726,"risk":"solid","status":"wrong","score":"3-4","likeliestScore":"0-1","homeProb":0.176,"drawProb":0.237,"awayProb":0.587,"url":"https://golviva.com/matches/famalicao-vs-fc-porto-1575576"}
 ],
 // [team, projectedPlace, placeNow, points, expectedPoints, titleProb, top4Prob, europeProb, relegationProb]
 projection:[
-["Arsenal",1,1,37,80.2,0.768,0.993,0.998,0],["Manchester City",2,2,31,71.2,0.141,0.863,0.931,0],
-["Brighton",3,3,30,66.9,0.049,0.691,0.811,0],["Liverpool",4,4,29,66,0.031,0.601,0.742,0],
-["Leeds",5,5,27,60.2,0.004,0.248,0.406,0],["Brentford",6,6,25,59.5,0.004,0.225,0.379,0],
-["Aston Villa",7,7,25,56.4,0.001,0.107,0.193,0],["Bournemouth",8,11,23,55.4,0.001,0.079,0.153,0.002],
-["Chelsea",9,10,23,55.4,0,0.078,0.147,0.001],["Newcastle",10,8,25,55.3,0.001,0.073,0.141,0.001],
-["Hull City",11,9,24,52,0,0.028,0.061,0.003],["Tottenham",12,12,20,47.9,0,0.007,0.019,0.023],
-["Nottingham Forest",13,13,18,47.9,0,0.005,0.015,0.026],["Everton",14,14,18,44.5,0,0.001,0.004,0.077],
-["Manchester United",15,20,11,41.2,0,0,0.001,0.187],["Sunderland",16,16,14,38.8,0,0,0,0.304],
-["Fulham",17,17,13,38.7,0,0,0,0.299],["Crystal Palace",18,18,12,36.1,0,0,0,0.503],
-["Coventry",19,15,16,34,0,0,0,0.676],["Ipswich",20,19,12,29.1,0,0,0,0.899]
+["Arsenal",1,1,37,80.2,0.772,0.994,0.998,0],
+["Manchester City",2,2,31,71.3,0.141,0.877,0.936,0],
+["Brighton",3,3,30,66.9,0.049,0.694,0.813,0],
+["Liverpool",4,4,29,65.7,0.026,0.591,0.735,0],
+["Leeds",5,5,27,60.2,0.005,0.245,0.399,0],
+["Brentford",6,6,25,59.5,0.004,0.226,0.38,0],
+["Aston Villa",7,7,25,56.5,0.001,0.106,0.203,0],
+["Chelsea",8,10,23,55.5,0.001,0.08,0.152,0.002],
+["Bournemouth",9,11,23,55.3,0.001,0.076,0.145,0.002],
+["Newcastle",10,8,25,55.2,0.001,0.073,0.143,0.001],
+["Hull City",11,9,24,52,0,0.026,0.06,0.003],
+["Tottenham",12,12,20,47.9,0,0.005,0.016,0.024],
+["Nottingham Forest",13,13,18,47.8,0,0.005,0.014,0.029],
+["Everton",14,14,18,44.4,0,0.002,0.004,0.074],
+["Manchester United",15,20,11,41.2,0,0,0.001,0.191],
+["Fulham",16,17,13,38.8,0,0,0,0.292],
+["Sunderland",17,16,14,38.7,0,0,0,0.309],
+["Crystal Palace",18,18,12,36.1,0,0,0,0.5],
+["Coventry",19,15,16,33.9,0,0,0,0.68],
+["Ipswich",20,19,12,29.2,0,0,0,0.892]
 ].map(a=>({team:a[0],projectedPlace:a[1],placeNow:a[2],points:a[3],expectedPoints:a[4],titleProb:a[5],top4Prob:a[6],europeProb:a[7],relegationProb:a[8]})),
 // [rank, team, played, won, drawn, lost, goalDiff, points, form]
 standings:[
-[1,"Arsenal",16,11,4,1,14,37,"WWDDD"],[2,"Manchester City",16,9,4,3,11,31,"WDDWD"],
-[3,"Brighton",16,9,3,4,21,30,"WWDDL"],[4,"Liverpool",16,8,5,3,7,29,"WDLWD"],
-[5,"Leeds",16,7,6,3,10,27,"WDWLW"],[6,"Brentford",16,6,7,3,11,25,"LWDDW"],
-[7,"Aston Villa",16,6,7,3,6,25,"WWDWD"],[8,"Newcastle",16,7,4,5,4,25,"WWLWW"],
-[9,"Hull City",16,6,6,4,6,24,"LWWDW"],[10,"Chelsea",16,7,2,7,1,23,"LDWWL"],
-[11,"Bournemouth",16,6,5,5,0,23,"DLLDW"],[12,"Tottenham",16,5,5,6,0,20,"LLDDW"],
-[13,"Nottingham Forest",16,4,6,6,2,18,"WDDDW"],[14,"Everton",16,4,6,6,-5,18,"LLDLD"],
-[15,"Coventry",16,5,1,10,-17,16,"DLLWL"],[16,"Sunderland",16,3,5,8,-11,14,"DDWLL"],
-[17,"Fulham",16,2,7,7,-8,13,"LLDDL"],[18,"Crystal Palace",16,3,3,10,-16,12,"DWDLL"],
-[19,"Ipswich",16,3,3,10,-17,12,"LLLLD"],[20,"Manchester United",16,2,5,9,-14,11,"LLWLL"]
+[1,"Arsenal",16,11,4,1,14,37,"WWDDD"],
+[2,"Manchester City",16,9,4,3,11,31,"WDDWD"],
+[3,"Brighton",16,9,3,4,21,30,"WWDDL"],
+[4,"Liverpool",16,8,5,3,7,29,"WDLWD"],
+[5,"Leeds",16,7,6,3,10,27,"WDWLW"],
+[6,"Brentford",16,6,7,3,12,25,"LWDDW"],
+[7,"Aston Villa",16,6,7,3,6,25,"WWDWD"],
+[8,"Newcastle",16,7,4,5,4,25,"WWLWW"],
+[9,"Hull City",16,6,6,4,6,24,"LWWDW"],
+[10,"Chelsea",16,7,2,7,1,23,"LDWWL"],
+[11,"Bournemouth",16,6,5,5,0,23,"DLLDW"],
+[12,"Tottenham",16,5,5,6,0,20,"LLDDW"],
+[13,"Nottingham Forest",16,4,6,6,-4,18,"WDDDW"],
+[14,"Everton",16,4,6,6,-5,18,"LLDLD"],
+[15,"Coventry",16,5,1,10,-17,16,"DLLWL"],
+[16,"Sunderland",16,3,5,8,-11,14,"DDWLL"],
+[17,"Fulham",16,2,7,7,-8,13,"LLDDL"],
+[18,"Crystal Palace",16,3,3,10,-16,12,"DWDLL"],
+[19,"Ipswich",16,3,3,10,-17,12,"LLLLD"],
+[20,"Manchester United",16,2,5,9,-14,11,"LLWLL"]
 ].map(a=>({rank:a[0],team:a[1],played:a[2],won:a[3],drawn:a[4],lost:a[5],goalDiff:a[6],points:a[7],form:a[8]}))
 };
 
@@ -282,8 +303,8 @@ if(allLocked)document.querySelectorAll("#chips [data-sort]").forEach(b=>b.style.
 function renderMatches(){
  let ms=DATA.matches.filter(m=>filter==="all"||m.competition===filter);
  const gap=m=>{const h=stand[m.home],a=stand[m.away];return(h&&a)?Math.abs(h.rank-a.rank):99;};
- if(sortMode==="closest")ms=[...ms].sort((x,y)=>Math.abs(x.homeProb-x.awayProb)-Math.abs(y.homeProb-y.awayProb));
- if(sortMode==="lopsided")ms=[...ms].sort((x,y)=>Math.max(y.homeProb,y.awayProb)-Math.max(x.homeProb,x.awayProb));
+ if(sortMode==="closest")ms=[...ms].sort((x,y)=>(x.homeProb==null?9:Math.abs(x.homeProb-x.awayProb))-(y.homeProb==null?9:Math.abs(y.homeProb-y.awayProb)));
+ if(sortMode==="lopsided")ms=[...ms].sort((x,y)=>(y.homeProb==null?-1:Math.max(y.homeProb,y.awayProb))-(x.homeProb==null?-1:Math.max(x.homeProb,x.awayProb)));
  if(sortMode==="goals")ms=[...ms].sort((x,y)=>((y.xgHome||0)+(y.xgAway||0))-((x.xgHome||0)+(x.xgAway||0)));
  let html="",lastKey="";
  const ucl=ms.filter(m=>m.competition==="UEFA Champions League");
@@ -316,7 +337,7 @@ document.getElementById("pickList").innerHTML=
   +'<div class="sub">'+p.home+' vs '+p.away+' · '+p.competition+' · final '+p.score+' · likeliest was '+p.likeliestScore+'</div></div></div>'
   +'<div style="margin-top:10px">'+rail(p)+'</div></article>').join("");
 document.getElementById("seasonList").innerHTML=
- '<h2 class="group"><span>Projected finish</span><span>Arsenal 76.8% · Ipswich 89.9% down</span></h2>'
+ '<h2 class="group"><span>Projected finish</span><span>Arsenal 77.2% · Ipswich 89.2% down</span></h2>'
  +'<p class="note">One bar per team: title chance in the top half, relegation danger in the bottom half — same 0–100% scale. Arrows: current place → projected place.</p>'
  +DATA.projection.map(p=>{const mv=p.placeNow-p.projectedPlace;
    const arrow=mv>0?'<span class="up">▲'+mv+'</span>':mv<0?'<span class="down">▼'+(-mv)+'</span>':"—";
@@ -332,12 +353,12 @@ document.getElementById("recordList").innerHTML=
  +'<p class="note"><b>The past (theirs):</b> Golviva self-reported, top picks only. Why it matters: when the model calls something likely, it lands at about the rate it claims — calibrated probabilities, not certainties. Dec 21 receipts below are the worked example: 91% and 80% calls right, 73% and 64% calls wrong.</p>'
  +'<p class="note"><b>Measuring from today (ours):</b> Matchday freezes its own predictions before kickoff starting with the Dec 26 slate and grades them after full time. Our record starts at zero and builds in public here — no backfilling, no editing after the fact.</p>'
  +'<h2 class="group"><span>Receipts</span><span>graded, unedited</span></h2>'
- +'<p class="note">Matchday\'s own first predictions freeze <b>Dec 24, 5:30 PM MST</b> and grade after the Dec 26 matches. Until then: Golviva\'s graded Dec 21 calls, labeled as theirs.</p>'
+ +'<p class="note">Matchday\'s own first predictions are freezing as each 36-hour window opens (6 of 7 Boxing Day calls live in this snapshot) and grade after the Dec 26 matches. Golviva\'s graded Dec 21 calls below, labeled as theirs.</p>'
  +DATA.topPicks.map(p=>'<div class="receipt"><div class="lockline">Golviva call · kickoff '+fmtKick(p.kickoff)+'</div>'
   +'<div class="ttl">'+p.home+' vs '+p.away+': '+p.prediction+' — '+pct(p.probability)+'</div>'
   +'<div class="note" style="margin:0">Final '+p.score+' · graded <b>'+p.status+'</b> · '+p.competition+'</div></div>').join("")
  +'<h2 class="group"><span>Freezing next</span><span>Dec 26 slate</span></h2>'
- +DATA.matches.slice(0,7).map(m=>'<div class="freeze"><b>'+short(m.home)+' vs '+short(m.away)+'</b><span>'+(windowOpen(m)?"window open":"freezes "+fmtShort(unlock(m).toISOString()))+'</span></div>').join("");
+ +DATA.matches.slice(0,7).map(m=>'<div class="freeze"><b>'+short(m.home)+' vs '+short(m.away)+'</b><span>'+(m.gradedResult?"final "+m.homeGoals+"–"+m.awayGoals+" · "+m.gradedResult:m.homeProb!=null?"frozen ✓ "+Math.round(m.homeProb*100)+" · "+Math.round(m.drawProb*100)+" · "+Math.round(m.awayProb*100):windowOpen(m)?"window open":"freezes "+fmtShort(unlock(m).toISOString()))+'</span></div>').join("");
 const sheet=document.getElementById("sheet"),back=document.getElementById("sheetBack");
 let curId=null;
 function cmpBars(m){
@@ -361,6 +382,7 @@ function openSheet(id){
    +'<div class="iconarray" aria-label="Wins about '+filled+' in 10">'+Array.from({length:10},(_,i)=>'<i class="'+(i<filled?"on":"")+'"></i>').join("")+'</div>'
    +'<p class="note"><b>'+tier(fp)+':</b> '+fav+' win this about '+Math.max(1,filled)+' times in 10. Same number, said plainly — still a probability, not a promise.</p>'
    +(m.xgHome!=null?'<p class="note">Expected goals: '+m.home+' '+m.xgHome+' · '+m.away+' '+m.xgAway+(m.bttsProb!=null?' · both teams score '+pct(m.bttsProb):"")+(m.threePlusProb!=null?' · 3+ goals '+pct(m.threePlusProb):"")+'</p>':"")
+   +(m.homeGoals!=null?'<p class="note"><b>Final: '+m.home+' '+m.homeGoals+'–'+m.awayGoals+' '+m.away+'</b>'+(m.gradedResult?' · graded <b>'+m.gradedResult+'</b>':'')+(m.exactScoreHit?' · exact score ✓':'')+'</p>':"")
    +(m.scorers&&m.scorers.length?'<p class="note">Likeliest scorers: '+m.scorers.map(s=>s.name+' '+pct(s.probability)).join(" · ")+'</p>':"")
    +cmpBars(m);
  }
